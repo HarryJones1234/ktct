@@ -1,0 +1,3202 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14161b" media="(prefers-color-scheme: dark)">
+<title>Ôn tập trắc nghiệm – Kinh tế chính trị Mác – Lênin</title>
+<style>
+  :root{
+    --bg:#f6f4ef; --surface:#ffffff; --surface-2:#f1eee7; --ink:#1d2129; --muted:#646b78; --line:#e3ded3;
+    --accent:#1f3a8a; --accent-ink:#ffffff; --accent-soft:#e7ecfb;
+    --ok:#17803d; --ok-soft:#e5f5ea; --bad:#c4282d; --bad-soft:#fbe9e9;
+    --gold:#a16207; --gold-soft:#fdf3dc;
+    --radius:16px; --shadow:0 1px 2px rgba(20,20,30,.05),0 6px 24px rgba(20,20,30,.06);
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#14161b; --surface:#1c1f26; --surface-2:#232731; --ink:#e9ebf0; --muted:#9aa1ae; --line:#2e333d;
+      --accent:#8fa8ff; --accent-ink:#0f1320; --accent-soft:#232c48;
+      --ok:#4ccb7a; --ok-soft:#173225; --bad:#ff6b6b; --bad-soft:#3a1c1e;
+      --gold:#f0b44c; --gold-soft:#3a2f17;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 24px rgba(0,0,0,.25);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.55;
+       -webkit-tap-highlight-color:transparent;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+  button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;touch-action:manipulation}
+  button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+  .hidden{display:none !important}
+
+  /* ---------- Header ---------- */
+  .brand{display:flex;align-items:center;gap:12px;margin:8px 0 22px}
+  .logo{width:44px;height:44px;border-radius:12px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:800;font-size:15px;letter-spacing:.5px;flex:none}
+  .brand h1{font-size:clamp(19px,4.6vw,24px);margin:0;line-height:1.25;letter-spacing:-.01em}
+  .brand p{margin:2px 0 0;color:var(--muted);font-size:14px}
+
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+  .section-title{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:22px 0 10px}
+
+  /* ---------- Home ---------- */
+  .chapters{display:grid;gap:10px}
+  .chap{display:flex;align-items:center;gap:14px;text-align:left;width:100%;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);transition:border-color .15s,background .15s}
+  .chap:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+  .chap.active{border-color:var(--accent);background:var(--accent-soft)}
+  .chap .num{width:40px;height:40px;border-radius:10px;background:var(--surface-2);display:grid;place-items:center;font-weight:800;flex:none}
+  .chap.active .num{background:var(--accent);color:var(--accent-ink)}
+  .chap .t{font-weight:650;line-height:1.3}
+  .chap .s{color:var(--muted);font-size:13.5px;margin-top:2px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{padding:9px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);font-size:14.5px;font-weight:550;min-height:40px}
+  .chip.active{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .chip small{opacity:.75;font-weight:500}
+  .match{margin-top:18px;color:var(--muted);font-size:14.5px}
+  .match b{color:var(--ink)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 22px;border-radius:12px;font-weight:650;font-size:16px;transition:transform .1s,background .15s,opacity .15s}
+  .btn:active{transform:scale(.98)}
+  .btn-primary{background:var(--accent);color:var(--accent-ink)}
+  .btn-primary:disabled{opacity:.45;cursor:not-allowed}
+  .btn-ghost{background:var(--surface-2);color:var(--ink)}
+  .btn-danger{background:var(--bad-soft);color:var(--bad)}
+  .btn-block{width:100%}
+  .home-actions{margin-top:20px}
+  .tip{margin-top:14px;font-size:13px;color:var(--muted);text-align:center}
+  kbd{font-family:inherit;font-size:12px;padding:1px 6px;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;background:var(--surface)}
+
+  /* ---------- Quiz ---------- */
+  .topbar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:10px 0 12px;margin:-4px 0 14px}
+  .topline{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:15px}
+  .counter{font-weight:750}
+  .counter span{color:var(--muted);font-weight:500}
+  .stats{display:flex;align-items:center;gap:8px}
+  .pill{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:14px;font-variant-numeric:tabular-nums;font-weight:600}
+  .pill.ok{color:var(--ok)}
+  .progress{height:8px;background:var(--surface-2);border-radius:99px;margin-top:10px;overflow:hidden;border:1px solid var(--line)}
+  .progress > div{height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .3s ease}
+  .mode-banner{background:var(--gold-soft);color:var(--gold);border-radius:10px;padding:8px 12px;font-size:14px;font-weight:600;margin-bottom:12px}
+
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  .tag{font-size:12.5px;font-weight:650;padding:4px 10px;border-radius:999px;background:var(--surface-2);color:var(--muted)}
+  .tag.lv-nb{background:#e6f4ff;color:#0b5cad}
+  .tag.lv-th{background:#efe9ff;color:#5b3cc4}
+  .tag.lv-vd{background:var(--gold-soft);color:var(--gold)}
+  @media (prefers-color-scheme: dark){ .tag.lv-nb{background:#132c45;color:#7dbbff} .tag.lv-th{background:#2a2148;color:#b9a5ff} }
+  .question{font-size:clamp(17px,4.2vw,19px);font-weight:650;line-height:1.5;margin:0 0 18px}
+  .options{display:grid;gap:10px}
+  .opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;padding:13px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);transition:border-color .15s,background .15s;min-height:54px;line-height:1.45}
+  .opt:hover:not(:disabled){border-color:color-mix(in srgb,var(--accent) 55%,var(--line));background:var(--accent-soft)}
+  .opt:disabled{cursor:default}
+  .opt .k{width:30px;height:30px;border-radius:8px;background:var(--surface-2);display:grid;place-items:center;font-weight:750;flex:none;font-size:14.5px;margin-top:-2px}
+  .opt .txt{flex:1;padding-top:1px}
+  .opt .mark{flex:none;font-weight:800;font-size:18px;margin-top:-1px}
+  .opt.correct{border-color:var(--ok);background:var(--ok-soft)}
+  .opt.correct .k{background:var(--ok);color:#fff}
+  .opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+  .opt.wrong .k{background:var(--bad);color:#fff}
+  .opt.dim{opacity:.55}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+  .opt.wrong{animation:shake .28s ease}
+  @media (prefers-reduced-motion: reduce){ .opt.wrong{animation:none} .progress > div{transition:none} }
+
+  .explain{margin-top:16px;border-radius:12px;padding:14px 16px;border-left:4px solid var(--ok);background:var(--ok-soft)}
+  .explain.bad{border-left-color:var(--bad);background:var(--bad-soft)}
+  .explain .head{font-weight:750;margin-bottom:6px}
+  .explain.good .head{color:var(--ok)}
+  .explain.bad .head{color:var(--bad)}
+  .explain .body{font-size:15px}
+  .explain .src{margin-top:10px;font-size:13.5px;color:var(--muted);display:flex;gap:6px;align-items:flex-start}
+  .quiz-actions{display:flex;gap:10px;margin-top:18px}
+  .quiz-actions .btn-primary{flex:1}
+
+  /* ---------- Result ---------- */
+  .score-card{text-align:center;padding:28px 20px}
+  .ring{--p:0;width:168px;height:168px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;
+        background:conic-gradient(var(--ring-color,var(--accent)) calc(var(--p)*1%),var(--surface-2) 0)}
+  .ring > div{width:136px;height:136px;border-radius:50%;background:var(--surface);display:grid;place-items:center;align-content:center}
+  .ring .big{font-size:44px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+  .ring .unit{color:var(--muted);font-size:14px;margin-top:4px}
+  .verdict{font-size:18px;font-weight:700;margin:4px 0 2px}
+  .sub{color:var(--muted);font-size:14.5px}
+  .grid3{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
+  .stat{background:var(--surface-2);border-radius:12px;padding:12px 8px}
+  .stat .v{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+  .stat .l{font-size:12.5px;color:var(--muted)}
+  .stat.ok .v{color:var(--ok)} .stat.bad .v{color:var(--bad)}
+  @media (max-width:480px){ .grid3{grid-template-columns:repeat(2,1fr)} }
+  .breakdown{display:grid;gap:12px}
+  .brow .top{display:flex;justify-content:space-between;font-size:14.5px;margin-bottom:6px}
+  .brow .top b{font-variant-numeric:tabular-nums}
+  .bar{height:9px;border-radius:99px;background:var(--surface-2);overflow:hidden}
+  .bar > div{height:100%;border-radius:99px;background:var(--ok)}
+  .result-actions{display:grid;gap:10px;margin-top:20px}
+  .wrong-list{display:grid;gap:10px}
+  details.wrong-item{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0}
+  details.wrong-item summary{cursor:pointer;padding:13px 14px;list-style:none;display:flex;gap:10px;font-weight:600;line-height:1.45}
+  details.wrong-item summary::-webkit-details-marker{display:none}
+  details.wrong-item summary .n{flex:none;color:var(--bad);font-variant-numeric:tabular-nums}
+  details.wrong-item[open] summary{border-bottom:1px solid var(--line)}
+  .wi-body{padding:12px 14px 14px;font-size:14.5px;display:grid;gap:8px}
+  .wi-body .yours{color:var(--bad)}
+  .wi-body .right{color:var(--ok);font-weight:600}
+  .wi-body .why{color:var(--ink)}
+  .wi-body .src{color:var(--muted);font-size:13px}
+  .empty{color:var(--muted);text-align:center;padding:10px}
+  footer{margin-top:36px;text-align:center;color:var(--muted);font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ================= HOME ================= -->
+  <section id="home">
+    <div class="brand">
+      <div class="logo">KTCT</div>
+      <div>
+        <h1>Ôn tập trắc nghiệm Kinh tế chính trị Mác – Lênin</h1>
+        <p id="homeSub">Chương 1 – 3 · bám theo slide bài giảng</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title" style="margin-top:0">1. Chọn phạm vi ôn tập</div>
+      <div class="chapters" id="chapterList"></div>
+
+      <div class="section-title">2. Mức độ</div>
+      <div class="chips" id="levelChips"></div>
+
+      <div class="section-title">3. Số câu mỗi lượt</div>
+      <div class="chips" id="countChips"></div>
+
+      <div class="match" id="matchInfo"></div>
+      <div class="home-actions">
+        <button class="btn btn-primary btn-block" id="startBtn">Bắt đầu làm bài</button>
+      </div>
+      <div class="tip">Câu hỏi và đáp án được xáo trộn mỗi lần làm · Phím tắt: <kbd>1</kbd>–<kbd>4</kbd> hoặc <kbd>A</kbd>–<kbd>D</kbd> để chọn, <kbd>Enter</kbd> để sang câu</div>
+    </div>
+  </section>
+
+  <!-- ================= QUIZ ================= -->
+  <section id="quiz" class="hidden">
+    <div class="topbar">
+      <div class="topline">
+        <div class="counter" id="counter">Câu 1<span>/10</span></div>
+        <div class="stats">
+          <span class="pill ok" id="liveScore" title="Số câu đúng">✓ 0</span>
+          <span class="pill" id="timer" title="Thời gian làm bài">⏱ 00:00</span>
+        </div>
+      </div>
+      <div class="progress" aria-hidden="true"><div id="progressBar"></div></div>
+    </div>
+
+    <div class="mode-banner hidden" id="reviewBanner">Chế độ ôn lại các câu làm sai</div>
+
+    <div class="card">
+      <div class="tags" id="qTags"></div>
+      <p class="question" id="qText"></p>
+      <div class="options" id="qOptions" role="group" aria-label="Các đáp án"></div>
+      <div id="explainBox"></div>
+      <div class="quiz-actions">
+        <button class="btn btn-danger" id="submitEarlyBtn" title="Kết thúc và chấm điểm ngay">Nộp bài</button>
+        <button class="btn btn-primary" id="nextBtn" disabled>Câu tiếp theo →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RESULT ================= -->
+  <section id="result" class="hidden">
+    <div class="card score-card">
+      <div class="ring" id="ring"><div><div class="big" id="scoreBig">0</div><div class="unit">/ 10 điểm</div></div></div>
+      <div class="verdict" id="verdict"></div>
+      <div class="sub" id="resultSub"></div>
+      <div class="grid3">
+        <div class="stat ok"><div class="v" id="stOk">0</div><div class="l">Câu đúng</div></div>
+        <div class="stat bad"><div class="v" id="stBad">0</div><div class="l">Câu sai</div></div>
+        <div class="stat"><div class="v" id="stSkip">0</div><div class="l">Chưa làm</div></div>
+        <div class="stat"><div class="v" id="stTime">00:00</div><div class="l">Thời gian</div></div>
+      </div>
+      <div class="result-actions">
+        <button class="btn btn-primary btn-block" id="reviewWrongBtn">Ôn lại các câu làm sai</button>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <button class="btn btn-ghost" id="retryBtn">Làm đề mới</button>
+          <button class="btn btn-ghost" id="homeBtn">Về trang chủ</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title">Kết quả theo chương</div>
+    <div class="card"><div class="breakdown" id="breakdown"></div></div>
+
+    <div class="section-title" id="wrongTitle">Các câu làm sai</div>
+    <div class="wrong-list" id="wrongList"></div>
+  </section>
+
+  <footer>Nguồn: slide bài giảng Chương 1, 2, 3 – Kinh tế chính trị Mác – Lênin (Giáo trình NXB Chính trị Quốc gia Sự thật, 2021)</footer>
+</div>
+
+<script>
+/* =========================================================
+   DỮ LIỆU CÂU HỎI
+   ch  : số chương · sec: mục/tiêu đề slide · lv: nb|th|vd
+   o[0] luôn là đáp án đúng (ứng dụng sẽ xáo trộn khi hiển thị)
+   ========================================================= */
+const QUESTIONS = [
+{
+"ch": 1,
+"sec": "1.1 – Khái niệm Kinh tế chính trị",
+"lv": "nb",
+"q": "Theo bài giảng, mục đích nghiên cứu của Kinh tế chính trị là gì?",
+"o": [
+"Tìm ra các quy luật chi phối sự vận động của các hiện tượng và quá trình hoạt động kinh tế của con người, tương ứng với trình độ phát triển nhất định của xã hội",
+"Nghiên cứu cách lựa chọn của cá nhân và doanh nghiệp trong điều kiện nguồn lực khan hiếm",
+"Nghiên cứu kỹ thuật, công nghệ để nâng cao năng suất của từng ngành sản xuất",
+"Xây dựng các chính sách tài chính – tiền tệ cụ thể cho nhà nước"
+],
+"e": "KTCT là môn khoa học kinh tế nhằm tìm ra QUY LUẬT chi phối các hiện tượng, quá trình kinh tế gắn với từng trình độ phát triển của xã hội. Phương án 'lựa chọn trong điều kiện khan hiếm' là cách tiếp cận của kinh tế học vi mô, không phải định nghĩa trong bài."
+},
+{
+"ch": 1,
+"sec": "1.1 – Khái niệm KTCT Mác – Lênin",
+"lv": "nb",
+"q": "KTCT Mác – Lênin được hình thành trên cơ sở kế thừa TRỰC TIẾP giá trị khoa học của trường phái nào?",
+"o": [
+"Kinh tế chính trị tư sản cổ điển Anh",
+"Chủ nghĩa trọng thương",
+"Chủ nghĩa trọng nông",
+"Kinh tế học của J.M. Keynes"
+],
+"e": "Slide khái niệm nêu rõ: KTCT Mác – Lênin kế thừa và phát triển những giá trị khoa học của KTCT trước đó, TRỰC TIẾP là KTCT tư sản cổ điển Anh (A. Smith, D. Ricardo). Trọng thương, trọng nông là các trường phái sớm hơn; Keynes ra đời sau Mác."
+},
+{
+"ch": 1,
+"sec": "1.1 – Khái niệm KTCT Mác – Lênin",
+"lv": "nb",
+"q": "Phát biểu nào đúng về vai trò của các nhà kinh điển đối với KTCT Mác – Lênin?",
+"o": [
+"C. Mác và Ph. Ăngghen hình thành, đặt nền móng; V.I. Lênin kế thừa và phát triển",
+"A. Smith và D. Ricardo đặt nền móng; C. Mác hoàn thiện",
+"V.I. Lênin đặt nền móng; C. Mác và Ph. Ăngghen phát triển",
+"C. Mác đặt nền móng; J.M. Keynes kế thừa và phát triển"
+],
+"e": "Theo slide 'Khái niệm KTCT Mác – Lênin': lý thuyết do Mác – Ăngghen hình thành và đặt nền móng, Lênin kế thừa và phát triển. Smith và Ricardo là đại diện KTCT tư sản cổ điển Anh – nguồn kế thừa chứ không phải người sáng lập KTCT Mác – Lênin."
+},
+{
+"ch": 1,
+"sec": "1.1 – Sơ đồ sự hình thành và phát triển của KTCT",
+"lv": "th",
+"q": "Thứ tự xuất hiện của các trường phái kinh tế chính trị theo tiến trình lịch sử là:",
+"o": [
+"Chủ nghĩa trọng thương → Chủ nghĩa trọng nông → KTCT tư sản cổ điển Anh → KTCT Mác – Lênin",
+"Chủ nghĩa trọng nông → Chủ nghĩa trọng thương → KTCT tư sản cổ điển Anh → KTCT Mác – Lênin",
+"KTCT tư sản cổ điển Anh → Chủ nghĩa trọng thương → Chủ nghĩa trọng nông → KTCT Mác – Lênin",
+"Chủ nghĩa trọng thương → KTCT tư sản cổ điển Anh → Chủ nghĩa trọng nông → KTCT Mác – Lênin"
+],
+"e": "Trục thời gian trên slide: trọng thương (thế kỷ XV – XVII) → trọng nông (XVII – XVIII) → KTCT tư sản cổ điển Anh (XVIII – XIX) → KTCT Mác – Lênin (XIX – XX). Trình độ nhận thức nâng dần theo tiến trình lịch sử."
+},
+{
+"ch": 1,
+"sec": "1.1 – Khái lược sự hình thành và phát triển",
+"lv": "nb",
+"q": "Quá trình hình thành và phát triển của kinh tế chính trị được chia thành mấy thời kỳ?",
+"o": [
+"2 thời kỳ: từ thời cổ đại đến thế kỷ XVIII và từ sau thế kỷ XVIII đến nay",
+"2 thời kỳ: trước và sau khi C. Mác viết bộ Tư bản",
+"3 thời kỳ: cổ đại, trung đại và hiện đại",
+"4 thời kỳ tương ứng 4 trường phái: trọng thương, trọng nông, cổ điển Anh, Mác – Lênin"
+],
+"e": "Slide 1.1 ghi: 'Trải qua 2 thời kỳ: 1/ Từ thời cổ đại đến thế kỷ XVIII; 2/ Từ sau thế kỷ XVIII đến nay'. Bốn trường phái là các mốc trên sơ đồ, không phải cách chia thời kỳ."
+},
+{
+"ch": 1,
+"sec": "1.2.1 – Đối tượng nghiên cứu của KTCT Mác – Lênin",
+"lv": "nb",
+"q": "Đối tượng nghiên cứu của KTCT Mác – Lênin là:",
+"o": [
+"Quan hệ sản xuất (mặt xã hội của sản xuất) trong mối liên hệ với lực lượng sản xuất và kiến trúc thượng tầng",
+"Lực lượng sản xuất (mặt tự nhiên của sản xuất)",
+"Kiến trúc thượng tầng chính trị – pháp lý",
+"Tư liệu sản xuất và công cụ lao động"
+],
+"e": "Sơ đồ slide 1.2: PTSX = LLSX (mặt tự nhiên) + QHSX (mặt xã hội). KTCT Mác – Lênin nghiên cứu QHSX, đặt trong tác động qua lại với LLSX và kiến trúc thượng tầng. LLSX là đối tượng của các khoa học kỹ thuật – tự nhiên."
+},
+{
+"ch": 1,
+"sec": "1.2 – Sơ đồ PTSX – LLSX – QHSX",
+"lv": "th",
+"q": "Phát biểu nào đúng về mối quan hệ giữa phương thức sản xuất và đối tượng nghiên cứu của KTCT Mác – Lênin?",
+"o": [
+"PTSX gồm LLSX (mặt tự nhiên) và QHSX (mặt xã hội); KTCT Mác – Lênin tập trung vào QHSX",
+"PTSX gồm LLSX (mặt xã hội) và QHSX (mặt tự nhiên); KTCT Mác – Lênin tập trung vào LLSX",
+"KTCT Mác – Lênin nghiên cứu ngang nhau cả LLSX và QHSX như hai đối tượng độc lập",
+"KTCT Mác – Lênin chỉ nghiên cứu QHSX một cách tách biệt, không xét đến LLSX"
+],
+"e": "LLSX là mặt tự nhiên, QHSX là mặt xã hội của sản xuất. KTCT M-L lấy QHSX làm đối tượng nhưng KHÔNG tách rời – luôn xét QHSX trong tác động qua lại với LLSX (và kiến trúc thượng tầng). Phương án cuối sai ở chữ 'tách biệt'."
+},
+{
+"ch": 1,
+"sec": "1.2.1 – KTCT M-L nghiên cứu QHSX",
+"lv": "th",
+"q": "KTCT Mác – Lênin nghiên cứu QHSX trong quá trình tái sản xuất gồm các khâu nào?",
+"o": [
+"Sản xuất – Phân phối – Trao đổi – Tiêu dùng",
+"Sản xuất – Lưu thông – Tích lũy – Tiêu dùng",
+"Đầu tư – Sản xuất – Bán hàng – Thu lợi nhuận",
+"Sản xuất – Trao đổi – Phân phối – Tích lũy"
+],
+"e": "Slide 1.2.1: QHSX được nghiên cứu trong quá trình tái sản xuất gồm 4 khâu: sản xuất – phân phối – trao đổi – tiêu dùng. Các phương án khác chen 'tích lũy', 'lợi nhuận' – là phạm trù của chương 3, không phải các khâu tái sản xuất."
+},
+{
+"ch": 1,
+"sec": "1.2.1 – KTCT M-L nghiên cứu QHSX",
+"lv": "th",
+"q": "Khi nghiên cứu QHSX, KTCT Mác – Lênin đặt QHSX trong tác động qua lại với yếu tố nào?",
+"o": [
+"Lực lượng sản xuất và kiến trúc thượng tầng",
+"Chỉ với lực lượng sản xuất",
+"Chỉ với kiến trúc thượng tầng",
+"Điều kiện tự nhiên và quy mô dân số"
+],
+"e": "Slide 1.2.1 liệt kê 3 bối cảnh: trong quá trình tái sản xuất; trong tác động qua lại với LLSX; trong tác động qua lại với kiến trúc thượng tầng. Chọn 'chỉ' một yếu tố là thiếu."
+},
+{
+"ch": 1,
+"sec": "1.2.2 – Mục đích nghiên cứu (Quy luật kinh tế)",
+"lv": "nb",
+"q": "Quy luật kinh tế là:",
+"o": [
+"Những mối liên hệ phản ánh bản chất, khách quan, lặp đi lặp lại của các hiện tượng và quá trình kinh tế",
+"Những quy định do nhà nước ban hành để điều chỉnh hoạt động kinh tế",
+"Những mối liên hệ ngẫu nhiên, bề ngoài giữa các hiện tượng kinh tế",
+"Những kinh nghiệm kinh doanh được doanh nghiệp đúc kết"
+],
+"e": "Định nghĩa trên slide 1.2.2: quy luật kinh tế phản ánh mối liên hệ BẢN CHẤT, KHÁCH QUAN, LẶP ĐI LẶP LẠI. Quy định của nhà nước là chính sách/pháp luật (chủ quan), không phải quy luật."
+},
+{
+"ch": 1,
+"sec": "1.2.2 – Hoạt động của quy luật kinh tế",
+"lv": "th",
+"q": "Phát biểu nào KHÔNG đúng về hoạt động của quy luật kinh tế?",
+"o": [
+"Quy luật kinh tế do con người đặt ra nên có thể thay đổi tùy theo ý chí",
+"Quy luật kinh tế mang tính khách quan",
+"Quy luật kinh tế hoạt động thông qua hoạt động của con người",
+"Quy luật kinh tế mang tính lịch sử và biểu hiện thông qua các phạm trù kinh tế cụ thể"
+],
+"e": "Sơ đồ 'Hoạt động của quy luật kinh tế': tính khách quan; thông qua hoạt động của con người; mang tính lịch sử; thông qua các phạm trù KT cụ thể. Quy luật tồn tại khách quan – con người chỉ nhận thức và vận dụng, không thể đặt ra hay xóa bỏ theo ý muốn."
+},
+{
+"ch": 1,
+"sec": "1.2.2 – Phương pháp nghiên cứu",
+"lv": "nb",
+"q": "Phương pháp luận chung, nền tảng của KTCT Mác – Lênin là:",
+"o": [
+"Phương pháp duy vật biện chứng và duy vật lịch sử",
+"Phương pháp thực nghiệm trong phòng thí nghiệm",
+"Phương pháp thống kê và kinh tế lượng",
+"Phương pháp quy nạp thuần túy từ số liệu thực tế"
+],
+"e": "Slide phương pháp nghiên cứu đặt 'phương pháp duy vật biện chứng và phương pháp duy vật lịch sử' làm nền, từ đó dùng các phương pháp cụ thể (trừu tượng hóa, logic – lịch sử, phân tích – tổng hợp, mô hình hóa) để tìm bản chất, quy luật."
+},
+{
+"ch": 1,
+"sec": "1.2.2 – Phương pháp nghiên cứu",
+"lv": "th",
+"q": "Phương pháp nào sau đây KHÔNG nằm trong các phương pháp nghiên cứu của KTCT Mác – Lênin được nêu trong bài giảng?",
+"o": [
+"Phương pháp thí nghiệm có đối chứng trong phòng thí nghiệm",
+"Phương pháp trừu tượng hóa",
+"Phương pháp logic kết hợp với lịch sử",
+"Phương pháp mô hình hóa"
+],
+"e": "Slide liệt kê: trừu tượng hóa, phân tích – tổng hợp, logic kết hợp lịch sử, mô hình hóa (trên nền DVBC & DVLS). Các quan hệ kinh tế – xã hội không thể đưa vào phòng thí nghiệm, nên KTCT dùng trừu tượng hóa thay cho thí nghiệm."
+},
+{
+"ch": 1,
+"sec": "1.2.2 – Phương pháp trừu tượng hóa",
+"lv": "th",
+"q": "Bản chất của phương pháp trừu tượng hóa trong nghiên cứu KTCT là gì?",
+"o": [
+"Gạt bỏ những yếu tố ngẫu nhiên, tạm thời, bề ngoài để giữ lại những mối liên hệ điển hình, bền vững, nhằm nắm được bản chất và quy luật",
+"Mô tả đầy đủ mọi hiện tượng kinh tế cụ thể, không bỏ sót chi tiết nào",
+"Thay thế lập luận lý thuyết bằng số liệu thống kê",
+"Nghiên cứu sự kiện kinh tế theo đúng trình tự thời gian xảy ra"
+],
+"e": "Trên sơ đồ, các phương pháp hướng tới 'bản chất – quy luật'. Trừu tượng hóa (khoa học) loại bỏ cái ngẫu nhiên, bề ngoài để rút ra cái bản chất. Phương án 'theo trình tự thời gian' gần với phương pháp lịch sử."
+},
+{
+"ch": 1,
+"sec": "1.3 – Chức năng của KTCT Mác – Lênin",
+"lv": "nb",
+"q": "Chức năng nào KHÔNG thuộc các chức năng của KTCT Mác – Lênin?",
+"o": [
+"Chức năng quản lý hành chính nhà nước",
+"Chức năng nhận thức",
+"Chức năng thực tiễn",
+"Chức năng tư tưởng"
+],
+"e": "Slide 1.3 nêu 4 chức năng: nhận thức, thực tiễn, tư tưởng, phương pháp luận. Quản lý hành chính là chức năng của bộ máy nhà nước, không phải của một môn khoa học."
+},
+{
+"ch": 1,
+"sec": "1.3 – Chức năng (Bản chất của KTCT)",
+"lv": "nb",
+"q": "Theo sơ đồ chức năng, bản chất của KTCT Mác – Lênin là:",
+"o": [
+"Tính khoa học và tính cách mạng",
+"Tính trung lập và phi giai cấp",
+"Tính kỹ thuật và tính ứng dụng",
+"Tính dự báo và tính thống kê"
+],
+"e": "Sơ đồ slide 1.3 đặt ở trung tâm 'Bản chất của KTCT: Khoa học và cách mạng', từ đó tỏa ra 4 chức năng."
+},
+{
+"ch": 1,
+"sec": "1.3 – Chức năng thực tiễn",
+"lv": "th",
+"q": "Một doanh nghiệp nhận thức được tác động của quy luật giá trị và quy luật cung – cầu, từ đó điều chỉnh chiến lược sản xuất kinh doanh cho phù hợp. Đây là biểu hiện của chức năng nào?",
+"o": [
+"Chức năng thực tiễn",
+"Chức năng tư tưởng",
+"Chức năng phương pháp luận",
+"Chức năng nhận thức thuần túy, không liên quan đến thực tiễn"
+],
+"e": "Chức năng thực tiễn: vận dụng hiểu biết về quy luật kinh tế vào hoạt động thực tế (kinh doanh, hoạch định chính sách). Nhận thức chỉ dừng ở 'hiểu' quy luật; ở đây đã chuyển thành hành động."
+},
+{
+"ch": 1,
+"sec": "1.3 – Chức năng tư tưởng",
+"lv": "th",
+"q": "Học KTCT giúp sinh viên hình thành thế giới quan, nhân sinh quan khoa học và củng cố niềm tin vào mục tiêu 'dân giàu, nước mạnh, dân chủ, công bằng, văn minh'. Đây là biểu hiện rõ nhất của chức năng nào?",
+"o": [
+"Chức năng tư tưởng",
+"Chức năng thực tiễn",
+"Chức năng phương pháp luận",
+"Chức năng nhận thức"
+],
+"e": "Chức năng tư tưởng: góp phần xây dựng nền tảng tư tưởng, niềm tin, lý tưởng cho người học. Bẫy: 'nhận thức' – nhưng trọng tâm của tình huống là niềm tin, thế giới quan, chứ không chỉ là hiểu biết quy luật."
+},
+{
+"ch": 1,
+"sec": "1.3 – Chức năng phương pháp luận",
+"lv": "th",
+"q": "KTCT Mác – Lênin là nền tảng lý luận cho các khoa học kinh tế chuyên ngành (kinh tế phát triển, kinh tế quốc tế…). Điều này thể hiện chức năng nào?",
+"o": [
+"Chức năng phương pháp luận",
+"Chức năng thực tiễn",
+"Chức năng tư tưởng",
+"Chức năng nhận thức"
+],
+"e": "Chức năng phương pháp luận: KTCT cung cấp nền tảng lý luận, cách tiếp cận cho các khoa học kinh tế chuyên ngành và các khoa học khác."
+},
+{
+"ch": 1,
+"sec": "1.2.2 – Hoạt động của quy luật kinh tế",
+"lv": "vd",
+"q": "Một địa phương quy định giá thu mua nông sản thấp hơn nhiều so với chi phí sản xuất. Một thời gian sau, nông dân bỏ ruộng, nguồn cung giảm mạnh. Hiện tượng này minh họa rõ nhất đặc điểm nào của quy luật kinh tế?",
+"o": [
+"Tính khách quan: con người không thể dùng ý chí để xóa bỏ quy luật, vi phạm quy luật sẽ phải chịu hậu quả",
+"Quy luật kinh tế chỉ phát huy tác dụng khi được nhà nước ban hành thành luật",
+"Quy luật kinh tế không hoạt động trong lĩnh vực nông nghiệp",
+"Quy luật kinh tế có thể bị loại bỏ nếu có mệnh lệnh hành chính đủ mạnh"
+],
+"e": "Quy luật kinh tế mang tính khách quan và hoạt động thông qua hành vi của con người: giá thấp hơn chi phí → người sản xuất rút khỏi ngành → cung giảm. Mệnh lệnh hành chính không xóa được quy luật mà chỉ làm nó biểu hiện bằng hậu quả."
+},
+{
+"ch": 2,
+"sec": "2.1.1 – Điều kiện ra đời của sản xuất hàng hóa",
+"lv": "nb",
+"q": "Hai điều kiện ra đời của sản xuất hàng hóa là:",
+"o": [
+"Phân công lao động xã hội và sự tách biệt tương đối về kinh tế giữa những người sản xuất",
+"Phân công lao động xã hội và sự xuất hiện của tiền tệ",
+"Sự xuất hiện của nhà nước và chế độ tư hữu",
+"Sự phát triển của máy móc và thị trường thế giới"
+],
+"e": "Slide 2.1.1: Điều kiện 1 – phân công lao động xã hội (cơ sở của SX và trao đổi); Điều kiện 2 – sự tách biệt tương đối về kinh tế giữa những người sản xuất. Tiền tệ là sản phẩm của trao đổi hàng hóa phát triển, không phải điều kiện ra đời."
+},
+{
+"ch": 2,
+"sec": "2.1.1 – Điều kiện ra đời của sản xuất hàng hóa",
+"lv": "th",
+"q": "Nếu một xã hội CHỈ có phân công lao động xã hội mà chưa có sự tách biệt về kinh tế giữa những người sản xuất thì:",
+"o": [
+"Sản xuất hàng hóa chưa ra đời, vì sản phẩm chưa thuộc về các chủ thể độc lập nên trao đổi chưa mang hình thức trao đổi hàng hóa",
+"Sản xuất hàng hóa đã ra đời vì phân công lao động là cơ sở của trao đổi",
+"Sản xuất hàng hóa ra đời nhưng chưa có tiền tệ",
+"Sản xuất hàng hóa ra đời ở dạng giản đơn"
+],
+"e": "Slide đặt câu hỏi 'nếu chỉ có 1 trong 2 điều kiện thì SXHH có ra đời không?' – câu trả lời là KHÔNG. Phân công lao động mới là điều kiện cần; chính sự tách biệt về kinh tế mới làm cho trao đổi mang hình thức trao đổi hàng hóa."
+},
+{
+"ch": 2,
+"sec": "2.1.1 – Nguyên nhân dẫn đến sự độc lập về kinh tế",
+"lv": "nb",
+"q": "Yếu tố nào KHÔNG phải nguyên nhân dẫn đến sự tách biệt (độc lập) về kinh tế giữa những người sản xuất?",
+"o": [
+"Sự phát triển của khoa học – công nghệ",
+"Chế độ chiếm hữu tư nhân về tư liệu sản xuất",
+"Sự tồn tại nhiều hình thức sở hữu về tư liệu sản xuất",
+"Sự tách rời giữa quyền sở hữu và quyền sử dụng"
+],
+"e": "Slide liệt kê 3 nguyên nhân: tư hữu về TLSX; nhiều hình thức sở hữu TLSX; tách rời quyền sở hữu và quyền sử dụng. Khoa học – công nghệ ảnh hưởng tới năng suất, không tạo ra sự tách biệt về kinh tế."
+},
+{
+"ch": 2,
+"sec": "2.1.2.1 – Hai thuộc tính của hàng hóa",
+"lv": "nb",
+"q": "Hai thuộc tính của hàng hóa là:",
+"o": [
+"Giá trị sử dụng và giá trị",
+"Giá trị và giá cả",
+"Giá trị sử dụng và giá trị trao đổi",
+"Lao động cụ thể và lao động trừu tượng"
+],
+"e": "Hàng hóa có hai thuộc tính: giá trị sử dụng và giá trị. Giá trị trao đổi chỉ là HÌNH THỨC BIỂU HIỆN của giá trị (bẫy phổ biến). Lao động cụ thể/trừu tượng là tính hai mặt của LAO ĐỘNG, không phải thuộc tính của hàng hóa."
+},
+{
+"ch": 2,
+"sec": "2.1.2.1 – Giá trị của hàng hóa (1 m vải = 10 kg thóc)",
+"lv": "th",
+"q": "Trong quan hệ trao đổi 1 m vải = 10 kg thóc, cơ sở để hai hàng hóa khác nhau này trao đổi được với nhau là gì?",
+"o": [
+"Chúng đều là sản phẩm của lao động, đều kết tinh hao phí lao động xã hội – tức đều có giá trị",
+"Chúng có cùng giá trị sử dụng",
+"Chúng có cùng khối lượng vật lý",
+"Tỷ lệ trao đổi do người mua và người bán thỏa thuận ngẫu nhiên"
+],
+"e": "Giá trị trao đổi là tỷ lệ về lượng giữa những GTSD KHÁC NHAU. Điểm chung để so sánh được chính là hao phí lao động xã hội kết tinh (giá trị). Nếu cùng GTSD thì không ai trao đổi."
+},
+{
+"ch": 2,
+"sec": "2.1.2.2 – Tính hai mặt của lao động sản xuất hàng hóa",
+"lv": "th",
+"q": "Mối quan hệ giữa tính hai mặt của lao động SXHH và hai thuộc tính của hàng hóa là:",
+"o": [
+"Lao động cụ thể tạo ra giá trị sử dụng; lao động trừu tượng tạo ra giá trị",
+"Lao động cụ thể tạo ra giá trị; lao động trừu tượng tạo ra giá trị sử dụng",
+"Cả lao động cụ thể và lao động trừu tượng đều tạo ra giá trị",
+"Lao động trừu tượng tạo ra cả giá trị sử dụng và giá trị"
+],
+"e": "Sơ đồ slide: LĐ cụ thể → tạo ra GTSD; LĐ trừu tượng → tạo ra GIÁ TRỊ. Mẹo nhớ: 'cụ thể' gắn với công dụng cụ thể; 'trừu tượng' là hao phí sức lao động nói chung → giá trị."
+},
+{
+"ch": 2,
+"sec": "2.1.2.2 – Lao động cụ thể / lao động trừu tượng",
+"lv": "nb",
+"q": "'Lao động của người SXHH khi đã gạt bỏ những hình thức cụ thể của nó, là sự tiêu hao sức lao động nói chung' là khái niệm của:",
+"o": [
+"Lao động trừu tượng",
+"Lao động cụ thể",
+"Lao động giản đơn",
+"Lao động tư nhân"
+],
+"e": "Đây là định nghĩa lao động trừu tượng (slide 2.1.2.2). Lao động cụ thể là 'lao động có ích dưới một hình thức cụ thể của những nghề nghiệp chuyên môn nhất định'."
+},
+{
+"ch": 2,
+"sec": "2.1.2.1 – Hàng hóa tồn tại 2 dạng",
+"lv": "nb",
+"q": "Theo bài giảng, hàng hóa tồn tại dưới hai dạng nào?",
+"o": [
+"Hàng hóa vật thể (hữu hình) và hàng hóa phi vật thể (vô hình/dịch vụ)",
+"Hàng hóa tiêu dùng và hàng hóa xa xỉ",
+"Hàng hóa trong nước và hàng hóa nhập khẩu",
+"Hàng hóa có giá trị và hàng hóa không có giá trị"
+],
+"e": "Slide 'HH tồn tại 2 dạng': HH vật thể (hữu hình) và HH phi vật thể (vô hình/HH dịch vụ)."
+},
+{
+"ch": 2,
+"sec": "2.1.2.3 – Thước đo lượng giá trị của hàng hóa",
+"lv": "nb",
+"q": "Lượng giá trị của hàng hóa được đo bằng:",
+"o": [
+"Thời gian lao động xã hội cần thiết để sản xuất ra hàng hóa đó",
+"Thời gian lao động cá biệt của từng người sản xuất",
+"Giá cả thị trường của hàng hóa",
+"Lượng tiền mà người mua sẵn sàng trả"
+],
+"e": "Lượng giá trị = lượng thời gian lao động xã hội cần thiết – thời gian SX trong điều kiện bình thường của xã hội, với trình độ thành thạo trung bình, cường độ lao động trung bình. Giá cả chỉ là biểu hiện bằng tiền của giá trị."
+},
+{
+"ch": 2,
+"sec": "2.1.2.3 – Ví dụ thước đo lượng giá trị",
+"lv": "vd",
+"q": "Ba nhóm sản xuất hàng hóa A: Nhóm I hao phí 6 giờ/sp, cung 100 sp; Nhóm II hao phí 8 giờ/sp, cung 1.000 sp; Nhóm III hao phí 10 giờ/sp, cung 200 sp. Thời gian lao động xã hội cần thiết quyết định lượng giá trị 1 đơn vị A là:",
+"o": [
+"8 giờ",
+"6 giờ",
+"10 giờ",
+"7 giờ"
+],
+"e": "Ví dụ trên slide: nhóm II cung cấp đại bộ phận hàng hóa (1.000/1.300 sp) nên thời gian lao động cá biệt của nhóm II (8 giờ) quyết định TGLĐXHCT. Kiểm tra bằng bình quân gia quyền: (6×100 + 8×1.000 + 10×200)/1.300 ≈ 8,15 giờ ≈ 8 giờ."
+},
+{
+"ch": 2,
+"sec": "2.1.2.3 – Các nhân tố ảnh hưởng đến lượng giá trị",
+"lv": "th",
+"q": "So sánh tác động của tăng năng suất lao động và tăng cường độ lao động, phát biểu nào đúng?",
+"o": [
+"Tăng NSLĐ làm giá trị 1 đơn vị sản phẩm giảm; tăng cường độ LĐ làm tổng giá trị tăng nhưng giá trị 1 đơn vị sản phẩm không đổi",
+"Cả hai đều làm giá trị 1 đơn vị sản phẩm giảm",
+"Tăng NSLĐ làm tổng giá trị tăng; tăng cường độ LĐ làm giá trị 1 đơn vị sản phẩm giảm",
+"Cả hai đều làm tổng giá trị và giá trị 1 đơn vị sản phẩm cùng tăng"
+],
+"e": "Slide cường độ LĐ: tăng CĐLĐ → SLSP tăng, tổng hao phí LĐ tăng → tổng giá trị tăng, giá trị/1 đơn vị KHÔNG đổi. Tăng NSLĐ → cùng hao phí nhưng nhiều SP hơn → giá trị 1 đơn vị giảm (tỷ lệ nghịch với NSLĐ)."
+},
+{
+"ch": 2,
+"sec": "2.1.2.3 – Năng suất lao động",
+"lv": "vd",
+"q": "Trong 8 giờ, một người lao động làm ra 16 sản phẩm, tổng giá trị tạo ra là 80 USD. Nếu năng suất lao động tăng gấp đôi (cường độ lao động không đổi) thì kết quả trong 8 giờ là:",
+"o": [
+"32 sản phẩm; tổng giá trị 80 USD; giá trị 1 sản phẩm 2,5 USD",
+"32 sản phẩm; tổng giá trị 160 USD; giá trị 1 sản phẩm 5 USD",
+"16 sản phẩm; tổng giá trị 80 USD; giá trị 1 sản phẩm 5 USD",
+"32 sản phẩm; tổng giá trị 160 USD; giá trị 1 sản phẩm 2,5 USD"
+],
+"e": "Tăng NSLĐ: hao phí lao động trong 8 giờ không đổi → tổng giá trị vẫn 80 USD, số SP tăng gấp đôi = 32 → giá trị 1 SP = 80/32 = 2,5 USD. Phương án '160 USD, 5 USD' là kết quả của tăng CƯỜNG ĐỘ lao động."
+},
+{
+"ch": 2,
+"sec": "2.1.2.3 – Cường độ lao động",
+"lv": "vd",
+"q": "Một công nhân làm 10 sản phẩm/ngày, giá trị mỗi sản phẩm 10 USD. Nếu cường độ lao động tăng 20% (các điều kiện khác không đổi) thì:",
+"o": [
+"Làm được 12 sản phẩm; giá trị 1 sản phẩm vẫn 10 USD; tổng giá trị 120 USD",
+"Làm được 12 sản phẩm; giá trị 1 sản phẩm ≈ 8,33 USD; tổng giá trị 100 USD",
+"Làm được 10 sản phẩm; giá trị 1 sản phẩm 12 USD; tổng giá trị 120 USD",
+"Làm được 12 sản phẩm; giá trị 1 sản phẩm 10 USD; tổng giá trị 100 USD"
+],
+"e": "Tăng cường độ LĐ = tăng hao phí lao động trong cùng thời gian → SP tăng 20% (12 sp), giá trị 1 SP không đổi (10 USD) → tổng giá trị = 120 USD. Phương án '8,33 USD' là nhầm sang tăng năng suất."
+},
+{
+"ch": 2,
+"sec": "2.1.2.3 – Mức độ phức tạp của lao động",
+"lv": "nb",
+"q": "Phát biểu nào đúng về lao động giản đơn và lao động phức tạp?",
+"o": [
+"Trong cùng một đơn vị thời gian, lao động phức tạp tạo ra lượng giá trị nhiều hơn lao động giản đơn",
+"Lao động giản đơn là lao động phải được huấn luyện chuyên môn, nghiệp vụ",
+"Lao động phức tạp và lao động giản đơn tạo ra lượng giá trị như nhau trong cùng thời gian",
+"Lao động phức tạp không tạo ra giá trị mà chỉ tạo ra giá trị sử dụng"
+],
+"e": "Slide: LĐ giản đơn là lao động KHÔNG cần qua đào tạo; LĐ phức tạp phải được huấn luyện chuyên môn. Trong cùng thời gian, LĐ phức tạp tạo ra nhiều giá trị hơn (là bội số của LĐ giản đơn)."
+},
+{
+"ch": 2,
+"sec": "2.1.3.1 – Sự phát triển của các hình thái giá trị",
+"lv": "nb",
+"q": "Trình tự phát triển của các hình thái giá trị là:",
+"o": [
+"Giản đơn (ngẫu nhiên) → Đầy đủ (mở rộng) → Chung → Tiền tệ",
+"Giản đơn → Chung → Đầy đủ → Tiền tệ",
+"Đầy đủ → Giản đơn → Chung → Tiền tệ",
+"Giản đơn → Tiền tệ → Chung → Đầy đủ"
+],
+"e": "Slide 2.1.3.1 sắp theo thứ tự: hình thái giản đơn hay ngẫu nhiên → đầy đủ hay mở rộng → hình thái chung → hình thái tiền tệ. Tiền tệ là kết quả cuối cùng của quá trình phát triển trao đổi."
+},
+{
+"ch": 2,
+"sec": "2.1.3.2 – Các chức năng của tiền tệ",
+"lv": "nb",
+"q": "Chức năng nào KHÔNG thuộc 5 chức năng của tiền tệ?",
+"o": [
+"Phương tiện sản xuất",
+"Thước đo giá trị",
+"Phương tiện cất trữ",
+"Tiền tệ thế giới"
+],
+"e": "5 chức năng: thước đo giá trị, phương tiện lưu thông, phương tiện thanh toán, phương tiện cất trữ, tiền tệ thế giới. 'Phương tiện sản xuất' không có trong danh sách."
+},
+{
+"ch": 2,
+"sec": "2.1.3.2 – Chức năng phương tiện thanh toán",
+"lv": "th",
+"q": "Anh A mua xe máy theo hình thức trả góp, mỗi tháng trả một khoản tiền cho cửa hàng. Tiền đang thực hiện chức năng nào?",
+"o": [
+"Phương tiện thanh toán",
+"Phương tiện lưu thông",
+"Thước đo giá trị",
+"Phương tiện cất trữ"
+],
+"e": "Khi mua bán chịu, việc trao hàng và trả tiền tách rời về thời gian → tiền làm chức năng phương tiện THANH TOÁN. Bẫy: 'phương tiện lưu thông' là khi tiền làm môi giới H – T – H, trao tiền và trao hàng diễn ra đồng thời."
+},
+{
+"ch": 2,
+"sec": "2.1.4.1 – Dịch vụ",
+"lv": "th",
+"q": "Đặc điểm nào phân biệt hàng hóa dịch vụ (vô hình) với hàng hóa hữu hình theo bài giảng?",
+"o": [
+"Không cất trữ được; sản xuất và tiêu dùng diễn ra đồng thời",
+"Không có giá trị sử dụng và giá trị",
+"Có cấu trúc vật lý, nhận biết bằng các giác quan",
+"Có thể cất trữ lâu dài như hàng hóa thông thường"
+],
+"e": "Dịch vụ là HH vô hình, VẪN có 2 thuộc tính GTSD và giá trị; đặc điểm: không cất trữ được, SX và TD diễn ra đồng thời (VD: vận tải, giáo dục, y tế). 'Có cấu trúc vật lý' là đặc điểm của HH hữu hình."
+},
+{
+"ch": 2,
+"sec": "2.2.1 – Phân loại thị trường",
+"lv": "th",
+"q": "Việc chia thị trường thành thị trường trong nước và thị trường thế giới là căn cứ vào tiêu chí nào?",
+"o": [
+"Phạm vi",
+"Đối tượng",
+"Vai trò của các yếu tố sản xuất",
+"Mức độ cạnh tranh"
+],
+"e": "Slide phân loại: căn cứ ĐỐI TƯỢNG → TT hàng hóa / dịch vụ; căn cứ PHẠM VI → TT trong nước / thế giới; căn cứ VAI TRÒ CÁC YẾU TỐ SX → TT tư liệu tiêu dùng / tư liệu sản xuất."
+},
+{
+"ch": 2,
+"sec": "2.2.2.1 – Ưu thế và khuyết tật của nền KTTT",
+"lv": "th",
+"q": "Đâu là một KHUYẾT TẬT của nền kinh tế thị trường?",
+"o": [
+"Luôn tiềm ẩn những rủi ro khủng hoảng",
+"Luôn tạo động lực cho sự sáng tạo",
+"Phát huy tốt các tiềm năng",
+"Thỏa mãn tối đa nhu cầu của con người"
+],
+"e": "Khuyết tật: rủi ro khủng hoảng; cạn kiệt TNTN, suy thoái môi trường; phân hóa xã hội sâu sắc. Ba phương án còn lại là ƯU THẾ của nền KTTT – dễ nhầm nếu đọc lướt."
+},
+{
+"ch": 2,
+"sec": "2.2.2.2 – Quy luật giá trị",
+"lv": "nb",
+"q": "Yêu cầu của quy luật giá trị là:",
+"o": [
+"Sản xuất và trao đổi hàng hóa phải dựa trên cơ sở hao phí lao động xã hội cần thiết",
+"Sản xuất và trao đổi hàng hóa phải dựa trên hao phí lao động cá biệt của từng người",
+"Giá cả hàng hóa luôn phải bằng giá trị trong mọi thời điểm",
+"Người sản xuất phải bán hàng theo giá do nhà nước quy định"
+],
+"e": "Slide quy luật giá trị: là quy luật kinh tế cơ bản của SXHH; yêu cầu: SX và trao đổi phải dựa trên hao phí LĐXH cần thiết. Giá cả không luôn bằng giá trị mà xoay quanh giá trị – đó là hình thức biểu hiện của quy luật."
+},
+{
+"ch": 2,
+"sec": "2.2.2.2 – Tác động của quy luật giá trị",
+"lv": "vd",
+"q": "Giá cà phê trên thị trường tăng cao kéo dài, nhiều hộ nông dân chặt bỏ cây trồng khác để chuyển sang trồng cà phê. Đây là biểu hiện tác động nào của quy luật giá trị?",
+"o": [
+"Điều tiết sản xuất – điều tiết các yếu tố sản xuất từ ngành này sang ngành khác",
+"Kích thích cải tiến kỹ thuật, hạ giá thành sản phẩm",
+"Phân hóa giàu nghèo giữa những người sản xuất",
+"Điều tiết lưu thông – đưa hàng hóa từ nơi giá thấp đến nơi giá cao"
+],
+"e": "Tác động 1 – điều tiết SX: giá cả thay đổi khiến các yếu tố sản xuất (đất, vốn, lao động) dịch chuyển sang ngành có giá cao. Điều tiết LƯU THÔNG là di chuyển HÀNG HÓA giữa các vùng, không phải chuyển đổi ngành sản xuất."
+},
+{
+"ch": 2,
+"sec": "2.2.2.2 – Tác động của quy luật giá trị",
+"lv": "th",
+"q": "Vì sao quy luật giá trị kích thích người sản xuất cải tiến kỹ thuật, tăng năng suất lao động?",
+"o": [
+"Vì muốn có lãi, người sản xuất phải làm cho giá trị cá biệt hàng hóa của mình thấp hơn giá trị xã hội",
+"Vì nhà nước bắt buộc mọi doanh nghiệp phải đổi mới công nghệ",
+"Vì cải tiến kỹ thuật làm giá trị xã hội của hàng hóa tăng lên",
+"Vì hàng hóa được bán theo giá trị cá biệt của từng người sản xuất"
+],
+"e": "Slide: 'Người SX muốn có lãi thì phải hạ thấp giá trị cá biệt hàng hóa của mình thấp hơn giá trị xã hội, do đó phải cải tiến kỹ thuật, tăng NSLĐ'. Hàng hóa bán theo giá trị XÃ HỘI, không theo giá trị cá biệt."
+},
+{
+"ch": 2,
+"sec": "2.2.2.2 – Quy luật cạnh tranh",
+"lv": "th",
+"q": "Một hãng điện thoại không giảm giá mà tăng thời gian bảo hành, cải tiến thiết kế và đẩy mạnh quảng cáo. Đây là biện pháp:",
+"o": [
+"Cạnh tranh phi giá cả",
+"Cạnh tranh giá cả",
+"Cạnh tranh giữa người tiêu dùng với người tiêu dùng",
+"Cạnh tranh không lành mạnh"
+],
+"e": "Slide quy luật cạnh tranh: biện pháp gồm cạnh tranh giá cả và phi giá cả. Bảo hành, mẫu mã, quảng cáo… không dựa vào hạ giá → phi giá cả. Đây là biện pháp hợp pháp, không phải cạnh tranh không lành mạnh."
+},
+{
+"ch": 2,
+"sec": "2.2.2.2 – Quy luật cung cầu",
+"lv": "th",
+"q": "Theo quy luật cung cầu, khi cung NHỎ HƠN cầu thì:",
+"o": [
+"Giá cả có xu hướng cao hơn giá trị",
+"Giá cả có xu hướng thấp hơn giá trị",
+"Giá cả bằng giá trị",
+"Giá trị của hàng hóa tăng lên tương ứng với giá cả"
+],
+"e": "Cung < cầu → giá cả > giá trị; cung > cầu → giá cả < giá trị; cung = cầu → giá cả = giá trị. Cung cầu chỉ làm GIÁ CẢ lệch khỏi giá trị, không làm thay đổi GIÁ TRỊ (vốn do hao phí LĐXH cần thiết quyết định). Lưu ý: 'cầu' là nhu cầu CÓ KHẢ NĂNG THANH TOÁN."
+},
+{
+"ch": 2,
+"sec": "2.2.2.2 – Quy luật lưu thông tiền tệ",
+"lv": "vd",
+"q": "Trong một thời kỳ, tổng giá cả hàng hóa đem ra lưu thông (P × Q) là 600 tỷ đồng, số vòng luân chuyển trung bình của một đơn vị tiền tệ (V) là 5 vòng. Lượng tiền cần thiết cho lưu thông là:",
+"o": [
+"120 tỷ đồng",
+"3.000 tỷ đồng",
+"605 tỷ đồng",
+"300 tỷ đồng"
+],
+"e": "Khi tiền làm phương tiện lưu thông: M = P·Q / V = 600 / 5 = 120 tỷ đồng. Mỗi đồng tiền quay 5 vòng nên chỉ cần 1/5 tổng giá cả. Lấy 600 × 5 là nhầm chiều công thức."
+},
+{
+"ch": 2,
+"sec": "2.2.2.2 – Quy luật lưu thông tiền tệ (có chức năng thanh toán)",
+"lv": "vd",
+"q": "Tổng giá cả hàng hóa: 1.000; bán chịu: 200; khấu trừ cho nhau: 100; bán chịu đến kỳ thanh toán: 150; số vòng luân chuyển trung bình của tiền: 5. Lượng tiền cần thiết cho lưu thông là:",
+"o": [
+"170",
+"210",
+"250",
+"110"
+],
+"e": "Công thức khi tiền thực hiện cả chức năng thanh toán: M = (Tổng giá cả − bán chịu − khấu trừ + bán chịu đến kỳ thanh toán) / V = (1.000 − 200 − 100 + 150) / 5 = 850 / 5 = 170. Bẫy: nhầm dấu của 'khấu trừ' (phải TRỪ) hoặc 'đến kỳ thanh toán' (phải CỘNG)."
+},
+{
+"ch": 2,
+"sec": "2.2.2.2 – Lạm phát (mức độ)",
+"lv": "th",
+"q": "Một nền kinh tế có tỷ lệ lạm phát 25%/năm. Theo bài giảng, đây là mức lạm phát:",
+"o": [
+"Phi mã",
+"Vừa phải",
+"Siêu lạm phát",
+"Thiểu phát"
+],
+"e": "Mức độ lạm phát: vừa phải – 1 con số (< 10%); phi mã – 2 con số; siêu lạm phát – 3 con số trở lên. 25% là 2 con số → phi mã."
+},
+{
+"ch": 2,
+"sec": "2.2.2.2 – Lạm phát (hậu quả)",
+"lv": "th",
+"q": "Điều nào KHÔNG phải hậu quả của lạm phát được nêu trong bài?",
+"o": [
+"Làm tăng sức mua của tiền lương thực tế",
+"Phân phối lại các nguồn thu nhập",
+"Khuyến khích đầu cơ hàng hóa, cản trở sản xuất kinh doanh",
+"Giảm mức sống của người lao động"
+],
+"e": "Lạm phát là tình trạng mức giá chung tăng liên tục → cùng một lượng tiền mua được ít hàng hơn → sức mua tiền lương thực tế GIẢM, không tăng. Ba phương án còn lại đúng là hậu quả trên slide."
+},
+{
+"ch": 2,
+"sec": "2.3 – Vai trò của các chủ thể tham gia thị trường",
+"lv": "nb",
+"q": "Chủ thể nào có vai trò kết nối giữa người sản xuất với người tiêu dùng, bao gồm thương nhân, môi giới…?",
+"o": [
+"Chủ thể trung gian trong thị trường",
+"Người sản xuất",
+"Người tiêu dùng",
+"Nhà nước"
+],
+"e": "Sơ đồ 'Chủ thể trung gian': kết nối giữa người SX với người TD; bao gồm thương nhân, môi giới; quyền lợi là hưởng lợi ích từ hoạt động trung gian; trách nhiệm phục vụ tốt nhất cho người SX và TD."
+},
+{
+"ch": 2,
+"sec": "2.3 – Vai trò của các chủ thể tham gia thị trường",
+"lv": "th",
+"q": "Phát biểu nào KHÔNG đúng về các chủ thể tham gia thị trường?",
+"o": [
+"Nhà nước chỉ đóng vai trò quản lý, không tham gia thị trường với tư cách người tiêu dùng hay nhà sản xuất",
+"Người sản xuất là người tổ chức sản xuất và cung ứng hàng hóa, dịch vụ ra thị trường",
+"Quyết định mua sắm của người tiêu dùng có ảnh hưởng lớn đến giá cả hàng hóa",
+"Người tiêu dùng có trách nhiệm bảo vệ quyền lợi của mình, của doanh nghiệp và của xã hội"
+],
+"e": "Sơ đồ 'Nhà nước': là người tiêu dùng, nhà sản xuất, cung ứng dịch vụ VÀ là nhà quản lý vĩ mô nền kinh tế, với mục tiêu lợi ích KT, chính trị, quốc phòng, giáo dục… Chữ 'chỉ' khiến phát biểu đầu sai."
+},
+{
+"ch": 2,
+"sec": "2.2.1 – Cơ chế thị trường",
+"lv": "nb",
+"q": "Cơ chế thị trường là:",
+"o": [
+"Hệ thống các quan hệ mang tính tự điều chỉnh tuân theo yêu cầu của các quy luật kinh tế",
+"Hệ thống các mệnh lệnh hành chính của nhà nước nhằm phân bổ nguồn lực",
+"Tập hợp các chợ và trung tâm thương mại trong một quốc gia",
+"Cơ chế nhà nước định giá toàn bộ hàng hóa và dịch vụ"
+],
+"e": "Slide cơ chế thị trường: khái niệm – hệ thống các quan hệ mang tính tự điều chỉnh theo yêu cầu của các quy luật kinh tế; dấu hiệu – giá cả hình thành thông qua thỏa thuận giữa người mua và người bán; vai trò – phương thức cơ bản để phân phối và sử dụng nguồn lực hiệu quả."
+},
+{
+"ch": 2,
+"sec": "2.2.2.2 – Quy luật cung cầu",
+"lv": "nb",
+"q": "Theo bài giảng, 'cầu' là:",
+"o": [
+"Nhu cầu có khả năng thanh toán",
+"Mọi mong muốn của con người về hàng hóa, dịch vụ",
+"Tổng số hàng hóa có trên thị trường",
+"Khả năng sản xuất tối đa của nền kinh tế"
+],
+"e": "Cầu là nhu cầu CÓ KHẢ NĂNG THANH TOÁN (muốn mua và có tiền để mua). 'Tổng số hàng hóa có ở thị trường hoặc có khả năng đáp ứng ngay' là định nghĩa của CUNG. Yếu tố xác định cầu: giá cả, thu nhập, thị hiếu…"
+},
+{
+"ch": 3,
+"sec": "3.1.1.1 – Công thức chung của tư bản",
+"lv": "nb",
+"q": "Với tư cách là tư bản, tiền vận động theo công thức nào?",
+"o": [
+"T – H – T'",
+"H – T – H",
+"T – T'",
+"H – T – H'"
+],
+"e": "Slide 3.1.1.1: trong lưu thông HH giản đơn, tiền vận động theo H – T – H; với tư cách là tư bản, tiền vận động theo T – H – T' (T' = T + ΔT). T – T' là công thức vận động của tư bản cho vay."
+},
+{
+"ch": 3,
+"sec": "3.1.1.1 – So sánh H – T – H và T – H – T'",
+"lv": "th",
+"q": "Điểm KHÁC nhau cơ bản giữa công thức H – T – H và T – H – T' là:",
+"o": [
+"H – T – H nhằm mục đích giá trị sử dụng nên có giới hạn; T – H – T' nhằm mục đích giá trị tăng thêm nên không có giới hạn",
+"H – T – H nhằm mục đích giá trị tăng thêm; T – H – T' nhằm mục đích giá trị sử dụng",
+"H – T – H có hai hành vi mua và bán; T – H – T' chỉ có một hành vi mua",
+"Trong H – T – H tiền là mục đích; trong T – H – T' hàng là mục đích"
+],
+"e": "Giống nhau: đều gồm hai hành vi mua – bán, đều có tiền và hàng. Khác nhau: H – T – H bắt đầu và kết thúc bằng hàng, mục đích là GTSD → có giới hạn; T – H – T' bắt đầu và kết thúc bằng tiền, mục đích là giá trị lớn hơn → vận động không giới hạn."
+},
+{
+"ch": 3,
+"sec": "3.1.1.1 – Mâu thuẫn trong công thức chung của tư bản",
+"lv": "th",
+"q": "Khi xét TRONG lưu thông, phát biểu nào đúng?",
+"o": [
+"Trao đổi không ngang giá chỉ là sự phân phối lại thu nhập, tổng giá trị trước và sau trao đổi không tăng thêm",
+"Trao đổi ngang giá tạo ra giá trị mới cho cả người mua và người bán",
+"Chuyên mua rẻ bán đắt làm tăng tổng giá trị của toàn xã hội",
+"Nếu tiền nằm ngoài lưu thông (cất trữ) thì tiền có thể tự tăng lên"
+],
+"e": "Slide mâu thuẫn: trao đổi ngang giá chỉ được lợi về GTSD; trao đổi không ngang giá chỉ phân phối lại, tổng giá trị không đổi → 'lưu thông không tạo thêm giá trị mới'. Tiền cất trong két cũng không tự tăng."
+},
+{
+"ch": 3,
+"sec": "3.1.1.1 – Bí mật công thức chung tư bản",
+"lv": "nb",
+"q": "Chìa khóa để giải quyết mâu thuẫn của công thức chung của tư bản là:",
+"o": [
+"Hàng hóa sức lao động",
+"Tư bản thương nghiệp",
+"Trao đổi không ngang giá",
+"Tiền tệ thế giới"
+],
+"e": "Tư bản phải xuất hiện trong lưu thông và đồng thời không phải trong lưu thông: nhà TB mua được một hàng hóa đặc biệt trên thị trường – hàng hóa SỨC LAO ĐỘNG – mà khi sử dụng (trong sản xuất) tạo ra giá trị lớn hơn giá trị bản thân nó."
+},
+{
+"ch": 3,
+"sec": "3.1.1.2 – Hai điều kiện để SLĐ trở thành hàng hóa",
+"lv": "nb",
+"q": "Hai điều kiện để sức lao động trở thành hàng hóa là:",
+"o": [
+"Người lao động được tự do về thân thể; và không có tư liệu sản xuất để tự kết hợp với sức lao động của mình",
+"Người lao động có trình độ chuyên môn cao; và có nhu cầu tiêu dùng lớn",
+"Người lao động có tư liệu sản xuất; và được tự do kinh doanh",
+"Có nhà nước tư sản; và có thị trường chứng khoán phát triển"
+],
+"e": "Slide 3.1.1.2: (1) tự do về thân thể, có quyền sử dụng sức lao động theo ý muốn; (2) không có TLSX hay của cải gì để duy trì cuộc sống → buộc phải bán SLĐ."
+},
+{
+"ch": 3,
+"sec": "3.1.1.2 – Giá trị của hàng hóa sức lao động",
+"lv": "th",
+"q": "Yếu tố nào KHÔNG cấu thành giá trị của hàng hóa sức lao động?",
+"o": [
+"Giá trị thặng dư mà người công nhân tạo ra",
+"Giá trị tư liệu sinh hoạt cần thiết nuôi sống bản thân người công nhân",
+"Giá trị tư liệu sinh hoạt nuôi sống gia đình người công nhân",
+"Phí tổn đào tạo người công nhân"
+],
+"e": "Giá trị HH SLĐ = giá trị TLSH (vật chất, tinh thần) nuôi bản thân + nuôi gia đình + phí tổn đào tạo; bao hàm yếu tố tinh thần và lịch sử. GTTD (m) là phần dôi ra NGOÀI giá trị SLĐ – chính là điều cần phân biệt."
+},
+{
+"ch": 3,
+"sec": "3.1.1.2 – Giá trị sử dụng của HH SLĐ (Kết luận)",
+"lv": "th",
+"q": "Phát biểu nào đúng theo kết luận của bài giảng về hàng hóa sức lao động?",
+"o": [
+"HH SLĐ là điều kiện của sự bóc lột chứ không phải là cái quyết định có hay không có bóc lột",
+"Cứ mua bán sức lao động thì chắc chắn có bóc lột",
+"Giá trị sử dụng của HH SLĐ chỉ bảo tồn và chuyển giá trị cũ vào sản phẩm",
+"HH SLĐ tạo ra lượng giá trị mới đúng bằng giá trị của bản thân nó"
+],
+"e": "Kết luận slide: HH SLĐ là nguồn gốc trực tiếp tạo ra GTTD, là chìa khóa giải quyết mâu thuẫn công thức chung; nhưng nó chỉ là ĐIỀU KIỆN của bóc lột, không quyết định có hay không có bóc lột. GTSD của SLĐ tạo ra giá trị mới LỚN HƠN giá trị bản thân nó (v + m > v)."
+},
+{
+"ch": 3,
+"sec": "3.1.1.3 – Sự sản xuất giá trị thặng dư (ví dụ kéo sợi)",
+"lv": "vd",
+"q": "Ví dụ kéo sợi, ngày lao động 8 giờ: mua 20 kg bông 20 USD, hao mòn máy 4 USD, tiền công 1 ngày 3 USD; giá trị sản phẩm 30 USD. Giá trị mới do công nhân tạo ra và giá trị thặng dư lần lượt là:",
+"o": [
+"6 USD và 3 USD",
+"3 USD và 3 USD",
+"30 USD và 3 USD",
+"6 USD và 6 USD"
+],
+"e": "Giá trị TLSX (c) = 20 + 4 = 24 USD chỉ được bảo tồn, chuyển vào SP. Giá trị mới = 30 − 24 = 6 USD (= v + m). m = 6 − 3 = 3 USD (= 30 − 27). Bẫy: nhầm giá trị mới với giá trị SLĐ (3 USD) hoặc với tổng giá trị SP (30 USD)."
+},
+{
+"ch": 3,
+"sec": "3.1.1.4 – Tư bản bất biến và tư bản khả biến",
+"lv": "nb",
+"q": "'Bộ phận tư bản biến thành sức lao động, không tái hiện ra nhưng thông qua lao động trừu tượng của công nhân làm thuê mà tăng lên' là:",
+"o": [
+"Tư bản khả biến (v)",
+"Tư bản bất biến (c)",
+"Tư bản cố định",
+"Tư bản lưu động"
+],
+"e": "Tư bản khả biến (v) là bộ phận quyết định trong sản xuất GTTD vì chính nó đã 'lớn lên'. Tư bản bất biến (c) biến thành TLSX, giá trị được bảo toàn và chuyển vào sản phẩm, không thay đổi đại lượng."
+},
+{
+"ch": 3,
+"sec": "3.1.1.4 & 3.1.1.6 – Phân biệt c, v, TB cố định, TB lưu động",
+"lv": "th",
+"q": "Nguyên, nhiên vật liệu dùng trong sản xuất thuộc bộ phận tư bản nào?",
+"o": [
+"Tư bản bất biến, đồng thời là tư bản lưu động",
+"Tư bản khả biến, đồng thời là tư bản lưu động",
+"Tư bản bất biến, đồng thời là tư bản cố định",
+"Tư bản khả biến, đồng thời là tư bản cố định"
+],
+"e": "Chia c/v căn cứ vào VAI TRÒ trong tạo GTTD (tính hai mặt của LĐ): NVL không tạo m → c. Chia cố định/lưu động căn cứ PHƯƠNG THỨC CHUYỂN GIÁ TRỊ: NVL chuyển hết giá trị một lần vào SP → lưu động (TB lưu động gồm c₂ và v)."
+},
+{
+"ch": 3,
+"sec": "3.1.1.5 – Bản chất kinh tế của tiền công",
+"lv": "th",
+"q": "Bản chất kinh tế của tiền công trong chủ nghĩa tư bản là:",
+"o": [
+"Biểu hiện bằng tiền của giá trị sức lao động, nhưng lại biểu hiện ra bề ngoài như là giá cả của lao động",
+"Giá cả của lao động, trả đủ cho toàn bộ thời gian lao động của công nhân",
+"Một phần giá trị thặng dư nhà tư bản chia cho công nhân",
+"Khoản tiền nhà tư bản trả cho máy móc mà công nhân sử dụng"
+],
+"e": "Tiền công là giá cả của SỨC LAO ĐỘNG (chỉ tương ứng thời gian lao động tất yếu), nhưng vì trả sau khi làm việc nên trông như trả cho toàn bộ 'lao động' – che giấu phần lao động thặng dư bị chiếm không."
+},
+{
+"ch": 3,
+"sec": "3.1.1.5 – Tiền công danh nghĩa và tiền công thực tế",
+"lv": "vd",
+"q": "Trong một năm, tiền công danh nghĩa của công nhân tăng 5%, trong khi giá cả tư liệu sinh hoạt tăng 8%. Tiền công thực tế của công nhân:",
+"o": [
+"Giảm",
+"Tăng 5%",
+"Tăng 13%",
+"Không đổi"
+],
+"e": "Tiền công thực tế = khối lượng hàng hóa, dịch vụ mua được bằng tiền công danh nghĩa. Giá tăng nhanh hơn tiền công (8% > 5%) → mua được ít hàng hơn → tiền công thực tế giảm (≈ 1,05/1,08 − 1 ≈ −2,8%)."
+},
+{
+"ch": 3,
+"sec": "3.1.1.6 – Tuần hoàn tư bản",
+"lv": "nb",
+"q": "Ba hình thái tư bản lần lượt trải qua trong tuần hoàn tư bản công nghiệp là:",
+"o": [
+"Tư bản tiền tệ → Tư bản sản xuất → Tư bản hàng hóa",
+"Tư bản sản xuất → Tư bản tiền tệ → Tư bản hàng hóa",
+"Tư bản hàng hóa → Tư bản sản xuất → Tư bản tiền tệ",
+"Tư bản tiền tệ → Tư bản hàng hóa → Tư bản sản xuất"
+],
+"e": "Bảng tuần hoàn: Lưu thông 1 (TB tiền tệ – mua các yếu tố SX) → Sản xuất (TB sản xuất – sản xuất hàng hóa) → Lưu thông 2 (TB hàng hóa – thực hiện giá trị). T – H (TLSX + SLĐ) … SX … H' – T'."
+},
+{
+"ch": 3,
+"sec": "3.1.1.6 – Tốc độ chu chuyển tư bản",
+"lv": "vd",
+"q": "Một tư bản có thời gian sản xuất 3 tháng và thời gian lưu thông 1 tháng. Số vòng chu chuyển trong một năm là:",
+"o": [
+"3 vòng",
+"4 vòng",
+"12 vòng",
+"2 vòng"
+],
+"e": "Thời gian chu chuyển ch = TGSX + TGLT = 3 + 1 = 4 tháng. n = CH / ch = 12 / 4 = 3 vòng/năm. Bẫy: chỉ lấy 12/3 (quên thời gian lưu thông) → 4 vòng."
+},
+{
+"ch": 3,
+"sec": "3.1.2 – Thước đo GTTD về lượng",
+"lv": "nb",
+"q": "Công thức và ý nghĩa nào đúng?",
+"o": [
+"m' = m/v × 100% phản ánh trình độ bóc lột; M = m' × V phản ánh quy mô bóc lột",
+"m' = m/(c+v) × 100% phản ánh trình độ bóc lột; M = m' × C phản ánh quy mô bóc lột",
+"m' = v/m × 100% phản ánh quy mô bóc lột; M = m' × V phản ánh trình độ bóc lột",
+"m' = m/v × 100% phản ánh quy mô bóc lột; M = m' × V phản ánh trình độ bóc lột"
+],
+"e": "Slide: m' = m/v × 100% = t'/t × 100% – trình độ bóc lột; M = m' × V – quy mô bóc lột. Công thức m/(c+v) là tỷ suất LỢI NHUẬN p', không phải m'."
+},
+{
+"ch": 3,
+"sec": "3.1.3 – Sản xuất giá trị thặng dư tuyệt đối",
+"lv": "vd",
+"q": "Ngày lao động 8 giờ, thời gian lao động tất yếu 4 giờ. Nhà tư bản kéo dài ngày lao động lên 10 giờ (thời gian lao động tất yếu không đổi). Tỷ suất giá trị thặng dư thay đổi thế nào?",
+"o": [
+"Từ 100% lên 150%",
+"Từ 100% lên 125%",
+"Từ 100% lên 250%",
+"Giữ nguyên 100%"
+],
+"e": "Trước: t' = 4h, t = 4h → m' = 100%. Sau: t' = 10 − 4 = 6h → m' = 6/4 = 150%. Đây là phương pháp SX GTTD tuyệt đối (ví dụ trên slide). 125% là nhầm lấy 10/8."
+},
+{
+"ch": 3,
+"sec": "3.1.3 – Sản xuất giá trị thặng dư tương đối",
+"lv": "vd",
+"q": "Ngày lao động 8 giờ không đổi. Nhờ tăng NSLĐ xã hội, thời gian lao động tất yếu giảm từ 4 giờ xuống 3 giờ. Tỷ suất giá trị thặng dư mới xấp xỉ:",
+"o": [
+"167%",
+"133%",
+"150%",
+"100%"
+],
+"e": "t = 3h, t' = 8 − 3 = 5h → m' = 5/3 ≈ 167% (ví dụ trên slide). Đây là GTTD TƯƠNG ĐỐI: ngày LĐ giữ nguyên, rút ngắn thời gian lao động tất yếu."
+},
+{
+"ch": 3,
+"sec": "3.1.3 – So sánh PPSX GTTD tuyệt đối và tương đối",
+"lv": "th",
+"q": "Phát biểu nào đúng khi so sánh hai phương pháp sản xuất GTTD?",
+"o": [
+"GTTD tuyệt đối thu được nhờ kéo dài ngày lao động/tăng cường độ lao động khi thời gian lao động tất yếu không đổi; GTTD tương đối thu được nhờ rút ngắn thời gian lao động tất yếu do tăng NSLĐ xã hội, ngày lao động không đổi",
+"GTTD tuyệt đối thu được nhờ tăng NSLĐ xã hội; GTTD tương đối thu được nhờ kéo dài ngày lao động",
+"Cả hai phương pháp đều giữ nguyên thời gian lao động thặng dư",
+"GTTD tương đối được áp dụng triệt để ở giai đoạn đầu phát triển của CNTB"
+],
+"e": "Slide: PP tuyệt đối – kéo dài ngày LĐ, tăng cường độ LĐ, áp dụng triệt để ở giai đoạn ĐẦU của CNTB, vấp phải đấu tranh của công nhân (giới hạn: TGLĐTY < ngày LĐ < 24h). PP tương đối – tăng NSLĐXH, rút ngắn TGLĐTY."
+},
+{
+"ch": 3,
+"sec": "3.1.3 – Giá trị thặng dư siêu ngạch",
+"lv": "th",
+"q": "Điểm khác nhau cơ bản giữa GTTD siêu ngạch và GTTD tương đối là:",
+"o": [
+"GTTD siêu ngạch dựa trên tăng NSLĐ cá biệt (giá trị cá biệt thấp hơn giá trị xã hội); GTTD tương đối dựa trên tăng NSLĐ xã hội",
+"GTTD siêu ngạch dựa trên kéo dài ngày lao động; GTTD tương đối dựa trên tăng cường độ lao động",
+"GTTD siêu ngạch thu được nhờ bán hàng cao hơn giá trị xã hội",
+"GTTD siêu ngạch là hiện tượng phổ biến, lâu dài ở mọi doanh nghiệp như nhau"
+],
+"e": "Slide: GTTD siêu ngạch là m thu được của DN có giá trị cá biệt thấp hơn giá trị XH, do nâng cao NSLĐ CÁ BIỆT; biện pháp: áp dụng công nghệ mới sớm hơn DN khác. Nó mang tính tạm thời với từng DN, còn GTTD tương đối gắn với NSLĐ XÃ HỘI."
+},
+{
+"ch": 3,
+"sec": "3.2.1 – Bản chất của tích lũy tư bản",
+"lv": "nb",
+"q": "Thực chất của tích lũy tư bản là:",
+"o": [
+"Tư bản hóa giá trị thặng dư",
+"Hợp nhất nhiều tư bản cá biệt có sẵn thành tư bản lớn hơn",
+"Cất trữ tiền tệ ngoài lưu thông",
+"Tăng tiền công cho công nhân để mở rộng tiêu dùng"
+],
+"e": "Slide 3.2.1: thực chất của tích lũy là tư bản hóa GTTD (biến một phần m thành tư bản phụ thêm) để tái sản xuất mở rộng. 'Hợp nhất tư bản có sẵn' là tập trung tư bản – khái niệm dễ nhầm."
+},
+{
+"ch": 3,
+"sec": "3.2.2 – Những nhân tố quyết định quy mô tích lũy",
+"lv": "th",
+"q": "Yếu tố nào KHÔNG thuộc các nhân tố quyết định quy mô tích lũy tư bản được nêu trong bài?",
+"o": [
+"Số lượng nhà tư bản thương nghiệp trên thị trường",
+"Trình độ bóc lột sức lao động",
+"Trình độ năng suất lao động xã hội",
+"Sự chênh lệch ngày càng lớn giữa tư bản sử dụng và tư bản tiêu dùng"
+],
+"e": "Bốn nhân tố trên slide: (1) trình độ bóc lột SLĐ (tăng cường độ LĐ, bớt xén tiền công); (2) trình độ NSLĐ xã hội; (3) chênh lệch giữa TB sử dụng và TB tiêu dùng (sự phục vụ không công của máy móc); (4) quy mô TB khả biến ứng trước (M = m'·V)."
+},
+{
+"ch": 3,
+"sec": "3.2.3 – Tích tụ và tập trung tư bản",
+"lv": "th",
+"q": "So sánh tích tụ và tập trung tư bản, phát biểu nào đúng?",
+"o": [
+"Tích tụ làm tăng quy mô tư bản cá biệt bằng tư bản hóa GTTD nên làm tăng quy mô tư bản xã hội; tập trung hợp nhất các tư bản cá biệt có sẵn nên không làm tăng quy mô tư bản xã hội",
+"Tập trung tư bản là kết quả trực tiếp của tư bản hóa GTTD",
+"Tích tụ tư bản là hợp nhất các tư bản cá biệt có sẵn trong xã hội",
+"Cả tích tụ và tập trung đều làm tăng quy mô tư bản xã hội"
+],
+"e": "Giống: đều tăng quy mô tư bản CÁ BIỆT. Khác: tích tụ nguồn từ m (kết quả trực tiếp của tích lũy) → tư bản xã hội tăng; tập trung là sáp nhập TB có sẵn → chỉ phân phối lại, tư bản xã hội không tăng."
+},
+{
+"ch": 3,
+"sec": "3.2.3 – Hệ quả của tích lũy (Cấu tạo hữu cơ)",
+"lv": "nb",
+"q": "Cấu tạo hữu cơ của tư bản là:",
+"o": [
+"Cấu tạo giá trị của tư bản (c/v) do cấu tạo kỹ thuật quyết định và phản ánh những biến đổi của cấu tạo kỹ thuật",
+"Tỷ lệ giữa giá trị thặng dư và tư bản khả biến",
+"Tỷ lệ giữa tư bản cố định và tư bản lưu động",
+"Tỷ lệ giữa lợi nhuận và tổng tư bản ứng trước"
+],
+"e": "Slide 3.2.3: cấu tạo hữu cơ = cấu tạo giá trị do cấu tạo kỹ thuật quyết định (VD: 1 dây chuyền/5 người ↔ 100.000đ hao mòn/200.000đ tiền công). Tích lũy TB làm cấu tạo hữu cơ tăng → thất nghiệp, bất bình đẳng."
+},
+{
+"ch": 3,
+"sec": "3.3.1.2 & 3.3.1.3 – Lợi nhuận và tỷ suất lợi nhuận",
+"lv": "th",
+"q": "So sánh tỷ suất lợi nhuận (p') và tỷ suất giá trị thặng dư (m'), phát biểu nào đúng?",
+"o": [
+"Về lượng p' < m'; về chất m' phản ánh mức độ bóc lột, còn p' phản ánh mức doanh lợi, hiệu quả đầu tư của nhà tư bản",
+"Về lượng p' > m'; p' phản ánh trình độ bóc lột",
+"p' = m' vì lợi nhuận chính là giá trị thặng dư",
+"Về lượng p' < m'; p' phản ánh quy mô bóc lột"
+],
+"e": "p' = m/(c+v); m' = m/v → vì c + v > v nên p' < m'. m' vạch rõ mức bóc lột; p' chỉ cho thấy mức doanh lợi, nên che giấu bản chất bóc lột. Chi phí SX k = c + v; G = k + p."
+},
+{
+"ch": 3,
+"sec": "3.3.1.3 – Tỷ suất lợi nhuận",
+"lv": "vd",
+"q": "Một tư bản có cơ cấu giá trị hàng hóa 800c + 200v + 200m. Tỷ suất giá trị thặng dư và tỷ suất lợi nhuận lần lượt là:",
+"o": [
+"m' = 100%; p' = 20%",
+"m' = 20%; p' = 100%",
+"m' = 25%; p' = 20%",
+"m' = 100%; p' = 25%"
+],
+"e": "m' = m/v = 200/200 = 100%; p' = m/(c+v) = 200/1.000 = 20% (ví dụ trên slide nhân tố ảnh hưởng). Bẫy: chia m cho c (200/800 = 25%)."
+},
+{
+"ch": 3,
+"sec": "3.3.1.4 – Lợi nhuận bình quân và giá cả sản xuất",
+"lv": "vd",
+"q": "Ba ngành có tư bản 100 mỗi ngành: Cơ khí 80c + 20v; Dệt 70c + 30v; Da 60c + 40v; m' = 100% ở cả ba ngành. Tỷ suất lợi nhuận bình quân và giá cả sản xuất của ngành Cơ khí là:",
+"o": [
+"p̄' = 30%; giá cả sản xuất = 130",
+"p̄' = 20%; giá cả sản xuất = 120",
+"p̄' = 30%; giá cả sản xuất = 120",
+"p̄' = 40%; giá cả sản xuất = 140"
+],
+"e": "m lần lượt = 20, 30, 40 → Σm = 90; Σ(c+v) = 300 → p̄' = 30%. Giá cả sản xuất = k + p̄ = 100 + 30 = 130 (cao hơn giá trị 120 là +10). 120 là GIÁ TRỊ hàng hóa Cơ khí, không phải giá cả sản xuất."
+},
+{
+"ch": 3,
+"sec": "3.3.1.5 – Lợi nhuận thương nghiệp",
+"lv": "vd",
+"q": "Tư bản công nghiệp 720c + 180v, m' = 100%. Tư bản thương nghiệp tham gia ứng thêm 100. Tỷ suất lợi nhuận bình quân và giá nhà tư bản công nghiệp bán cho nhà tư bản thương nghiệp là:",
+"o": [
+"18%; 1.062",
+"20%; 1.080",
+"18%; 1.080",
+"20%; 1.062"
+],
+"e": "m = 180; tổng tư bản = 900 + 100 = 1.000 → p̄' = 180/1.000 = 18%. Nhà TB công nghiệp bán: 900 + 900×18% = 1.062; nhà TB thương nghiệp bán theo giá trị 1.080 → lợi nhuận thương nghiệp = 18 (= 100 × 18%). 20% là p' khi CHƯA có TB thương nghiệp."
+},
+{
+"ch": 3,
+"sec": "3.3.2 – Lợi tức",
+"lv": "nb",
+"q": "Giới hạn của tỷ suất lợi tức (z') là:",
+"o": [
+"0 < z' < p̄' (tỷ suất lợi nhuận bình quân)",
+"z' > p̄'",
+"z' = m'",
+"z' luôn bằng p̄'"
+],
+"e": "Lợi tức là một phần lợi nhuận bình quân mà nhà TB đi vay trả cho nhà TB cho vay, nên 0 < z' < p̄'. z' phụ thuộc: tỷ suất lợi nhuận bình quân; tỷ lệ phân chia lợi nhuận thành lợi tức và lợi nhuận xí nghiệp; cung cầu về tư bản cho vay."
+},
+{
+"ch": 3,
+"sec": "3.3.2 – Công ty cổ phần, thị giá cổ phiếu",
+"lv": "vd",
+"q": "Một cổ phiếu mang lại lợi tức cổ phần 200.000 đồng/năm, tỷ suất lợi tức tiền gửi ngân hàng là 5%/năm. Thị giá cổ phiếu xấp xỉ:",
+"o": [
+"4.000.000 đồng",
+"1.000.000 đồng",
+"10.000.000 đồng",
+"210.000 đồng"
+],
+"e": "Slide: thị giá cổ phiếu phụ thuộc (1) lợi tức cổ phần và (2) tỷ suất lợi tức tiền gửi ngân hàng. Thị giá = lợi tức cổ phần / tỷ suất lợi tức ngân hàng = 200.000 / 5% = 4.000.000 đồng. Đây là đặc điểm của tư bản giả: giá cả do tỷ suất lợi tức quyết định."
+},
+{
+"ch": 3,
+"sec": "3.3.3 – Địa tô TBCN",
+"lv": "nb",
+"q": "Theo bài giảng, địa tô tư bản chủ nghĩa là:",
+"o": [
+"Một phần GTTD do công nhân làm thuê trong nông nghiệp tạo ra, được nhà tư bản thuê đất nộp cho địa chủ",
+"Toàn bộ giá trị thặng dư do nông dân tạo ra và nộp cho nhà nước",
+"Khoản lợi tức ngân hàng trả cho người sở hữu ruộng đất",
+"Tiền công nhà tư bản trả cho công nhân nông nghiệp"
+],
+"e": "Slide 3.3.3: trong nông nghiệp có 3 giai cấp (địa chủ – độc quyền sở hữu ruộng đất; tư sản – độc quyền kinh doanh; công nhân làm thuê). Địa tô là phần m (ngoài lợi nhuận bình quân) do công nhân nông nghiệp tạo ra, nhà TB thuê đất nộp cho địa chủ."
+},
+{
+"ch": 3,
+"sec": "3.3.3 – Địa tô chênh lệch I và II",
+"lv": "vd",
+"q": "Một nhà tư bản thuê đất, đầu tư thêm hệ thống tưới tiêu và phân bón trên cùng thửa ruộng, làm năng suất tăng và thu được lợi nhuận vượt lợi nhuận bình quân. Phần lợi nhuận phụ thêm này hình thành:",
+"o": [
+"Địa tô chênh lệch II",
+"Địa tô chênh lệch I",
+"Địa tô tuyệt đối",
+"Lợi tức cho vay"
+],
+"e": "Địa tô chênh lệch I gắn với đất MÀU MỠ tự nhiên/vị trí thuận lợi; địa tô chênh lệch II gắn với đất được THÂM CANH (đầu tư thêm trên cùng diện tích) – như hai hình minh họa trên slide."
+},
+{
+"ch": 3,
+"sec": "3.3.3 – Địa tô tuyệt đối",
+"lv": "th",
+"q": "Địa tô tuyệt đối là:",
+"o": [
+"Địa tô mà tất cả các nhà tư bản kinh doanh nông nghiệp đều phải nộp cho địa chủ, dù ruộng đất đó tốt hay xấu",
+"Địa tô chỉ thu được trên ruộng đất tốt và trung bình",
+"Phần lợi nhuận siêu ngạch thu được nhờ thâm canh",
+"Số chênh lệch giữa giá cả sản xuất chung và giá cả sản xuất cá biệt trên ruộng đất tốt"
+],
+"e": "Địa tô tuyệt đối gắn với độc quyền sở hữu ruộng đất – ruộng xấu cũng phải nộp. Còn 'số chênh lệch giữa giá cả sản xuất chung (quyết định bởi ruộng xấu nhất) và giá cả sản xuất cá biệt trên ruộng tốt, trung bình' là định nghĩa địa tô CHÊNH LỆCH."
+},
+{
+"ch": 3,
+"sec": "3.1.1.6 – Tư bản cố định (hai loại hao mòn)",
+"lv": "nb",
+"q": "Hao mòn vô hình của tư bản cố định là:",
+"o": [
+"Hao mòn về giá trị do tác động của tiến bộ kỹ thuật",
+"Hao mòn về giá trị sử dụng do tác động của tự nhiên, cơ học, hóa học",
+"Sự chuyển hết giá trị một lần vào sản phẩm",
+"Sự hao mòn của nguyên, nhiên vật liệu trong sản xuất"
+],
+"e": "Slide tư bản cố định: hao mòn HỮU HÌNH – hao mòn về giá trị sử dụng do tự nhiên, cơ học, hóa học; hao mòn VÔ HÌNH – hao mòn về giá trị do tiến bộ kỹ thuật (máy mới rẻ hơn, hiện đại hơn làm máy cũ mất giá dù chưa hỏng)."
+},
+{
+"ch": 1,
+"sec": "1.1 – Chủ nghĩa trọng thương (Giáo trình)",
+"lv": "nb",
+"q": "Chủ nghĩa trọng thương coi nguồn gốc chủ yếu của của cải là từ đâu?",
+"o": [
+"Lĩnh vực lưu thông, đặc biệt là ngoại thương",
+"Sản xuất nông nghiệp",
+"Lao động sản xuất nói chung trong mọi ngành",
+"Lao động của công nhân làm thuê trong công nghiệp"
+],
+"e": "Trọng thương (khoảng thế kỷ XV – XVII trên sơ đồ) đề cao thương mại, coi lợi nhuận và của cải sinh ra từ lưu thông, mua bán. Trọng nông đề cao nông nghiệp; KTCT cổ điển Anh mới chuyển trọng tâm sang sản xuất."
+},
+{
+"ch": 1,
+"sec": "1.1 – Chủ nghĩa trọng nông (Giáo trình)",
+"lv": "nb",
+"q": "Chủ nghĩa trọng nông coi lĩnh vực nào là nguồn gốc tạo ra của cải?",
+"o": [
+"Sản xuất nông nghiệp",
+"Ngoại thương",
+"Hoạt động ngân hàng, tín dụng",
+"Công nghiệp chế tạo"
+],
+"e": "Trọng nông (thế kỷ XVII – XVIII trên sơ đồ, đại biểu F. Quesnay) cho rằng chỉ nông nghiệp mới tạo ra 'sản phẩm thuần túy'. Đây là bước tiến so với trọng thương vì đã chuyển nghiên cứu từ lưu thông sang sản xuất."
+},
+{
+"ch": 1,
+"sec": "1.1 – Khái lược sự hình thành KTCT (Giáo trình)",
+"lv": "nb",
+"q": "Thuật ngữ 'kinh tế chính trị' được sử dụng lần đầu tiên bởi ai, trong tác phẩm nào?",
+"o": [
+"Antoine de Montchrétien, trong 'Chuyên luận về kinh tế chính trị' (1615)",
+"Adam Smith, trong 'Của cải của các dân tộc' (1776)",
+"C. Mác, trong bộ 'Tư bản' (1867)",
+"François Quesnay, trong 'Biểu kinh tế' (1758)"
+],
+"e": "Theo giáo trình, nhà kinh tế người Pháp Antoine de Montchrétien (trường phái trọng thương) dùng thuật ngữ này lần đầu năm 1615. Các tác phẩm còn lại đều ra đời muộn hơn."
+},
+{
+"ch": 1,
+"sec": "1.1 – KTCT tư sản cổ điển Anh",
+"lv": "nb",
+"q": "Ai là những đại biểu tiêu biểu của kinh tế chính trị tư sản cổ điển Anh?",
+"o": [
+"A. Smith và D. Ricardo",
+"F. Quesnay và A.R.J. Turgot",
+"T. Mun và A. de Montchrétien",
+"J.M. Keynes và P. Samuelson"
+],
+"e": "A. Smith và D. Ricardo là các đại biểu tiêu biểu của KTCT tư sản cổ điển Anh – nguồn kế thừa trực tiếp của KTCT Mác – Lênin. Quesnay, Turgot thuộc trọng nông; Mun, Montchrétien thuộc trọng thương."
+},
+{
+"ch": 1,
+"sec": "1.1 – KTCT tư sản cổ điển Anh (Giáo trình)",
+"lv": "th",
+"q": "Đóng góp khoa học nổi bật nhất của KTCT tư sản cổ điển Anh mà C. Mác kế thừa là gì?",
+"o": [
+"Đặt nền móng cho lý thuyết giá trị lao động, chuyển trọng tâm nghiên cứu sang lĩnh vực sản xuất",
+"Chứng minh của cải chủ yếu sinh ra từ ngoại thương",
+"Khẳng định chỉ có nông nghiệp mới tạo ra sản phẩm thuần túy",
+"Phát hiện ra tính hai mặt của lao động sản xuất hàng hóa"
+],
+"e": "KTCT cổ điển Anh đã nêu ra lý thuyết giá trị lao động. Tuy nhiên, chính C. Mác mới là người phát hiện tính hai mặt của lao động SXHH và từ đó xây dựng học thuyết giá trị thặng dư – đây là bẫy dễ nhầm."
+},
+{
+"ch": 1,
+"sec": "1.1 – Khái niệm KTCT Mác – Lênin",
+"lv": "nb",
+"q": "Tác phẩm đồ sộ và quan trọng nhất trình bày học thuyết kinh tế của C. Mác là:",
+"o": [
+"Bộ 'Tư bản'",
+"'Của cải của các dân tộc'",
+"'Chủ nghĩa đế quốc, giai đoạn tột cùng của chủ nghĩa tư bản'",
+"'Những nguyên lý của kinh tế chính trị và thuế khóa'"
+],
+"e": "Bộ 'Tư bản' là tác phẩm kinh tế chủ yếu của C. Mác. 'Của cải của các dân tộc' của A. Smith; 'Những nguyên lý…' của D. Ricardo; tác phẩm về chủ nghĩa đế quốc là của V.I. Lênin."
+},
+{
+"ch": 1,
+"sec": "1.1 – Lênin kế thừa và phát triển (Giáo trình)",
+"lv": "th",
+"q": "V.I. Lênin đã kế thừa và phát triển KTCT của C. Mác chủ yếu ở những nội dung nào?",
+"o": [
+"Lý luận về chủ nghĩa tư bản độc quyền (chủ nghĩa đế quốc) và về kinh tế thời kỳ quá độ (Chính sách kinh tế mới – NEP)",
+"Lý thuyết giá trị lao động và lý thuyết về sản phẩm thuần túy",
+"Lý luận về lợi thế tuyệt đối trong ngoại thương",
+"Lý thuyết về số nhân và tổng cầu"
+],
+"e": "Lênin sống trong giai đoạn CNTB chuyển sang độc quyền nên phát triển lý luận về chủ nghĩa đế quốc, đồng thời đề ra NEP cho thời kỳ quá độ ở nước Nga. Các phương án khác thuộc về cổ điển Anh, trọng nông hoặc Keynes."
+},
+{
+"ch": 1,
+"sec": "1.1 – Học thuyết giá trị thặng dư",
+"lv": "nb",
+"q": "Học thuyết nào được V.I. Lênin đánh giá là 'hòn đá tảng' trong học thuyết kinh tế của C. Mác?",
+"o": [
+"Học thuyết giá trị thặng dư",
+"Học thuyết về tiền tệ",
+"Học thuyết về địa tô",
+"Học thuyết về cạnh tranh"
+],
+"e": "Học thuyết giá trị thặng dư vạch rõ nguồn gốc, bản chất bóc lột của CNTB nên được coi là hòn đá tảng. Đây cũng là nội dung trọng tâm của Chương 3."
+},
+{
+"ch": 1,
+"sec": "1.1 – Khái quát sự phát triển của KTCT (Giáo trình)",
+"lv": "nb",
+"q": "Tác phẩm nổi tiếng của A. Smith là:",
+"o": [
+"'Nghiên cứu về bản chất và nguyên nhân của cải của các dân tộc'",
+"'Tư bản'",
+"'Biểu kinh tế'",
+"'Chuyên luận về kinh tế chính trị'"
+],
+"e": "A. Smith xuất bản tác phẩm này năm 1776. 'Biểu kinh tế' là của F. Quesnay (trọng nông); 'Chuyên luận về kinh tế chính trị' là của Montchrétien."
+},
+{
+"ch": 1,
+"sec": "1.2.1 – Đối tượng nghiên cứu (Giáo trình)",
+"lv": "th",
+"q": "Theo giáo trình, cách diễn đạt đầy đủ về đối tượng nghiên cứu của KTCT Mác – Lênin là:",
+"o": [
+"Các quan hệ xã hội của sản xuất và trao đổi, đặt trong sự liên hệ biện chứng với trình độ phát triển của lực lượng sản xuất và kiến trúc thượng tầng tương ứng",
+"Các quan hệ giữa con người với tự nhiên trong quá trình sản xuất",
+"Toàn bộ hoạt động kinh tế của doanh nghiệp và hộ gia đình",
+"Các chính sách kinh tế vĩ mô của nhà nước"
+],
+"e": "Đây là cách diễn đạt trong giáo trình 2021, thống nhất với sơ đồ trên slide: nghiên cứu mặt xã hội của sản xuất (QHSX) gắn với LLSX và kiến trúc thượng tầng. Quan hệ người – tự nhiên là mặt LLSX."
+},
+{
+"ch": 1,
+"sec": "1.2 – Sơ đồ PTSX – LLSX – QHSX",
+"lv": "nb",
+"q": "Lực lượng sản xuất bao gồm những yếu tố nào?",
+"o": [
+"Người lao động và tư liệu sản xuất",
+"Quan hệ sở hữu và quan hệ phân phối",
+"Nhà nước và pháp luật",
+"Hàng hóa và tiền tệ"
+],
+"e": "LLSX (mặt tự nhiên của sản xuất) gồm người lao động và TLSX. Quan hệ sở hữu, phân phối thuộc QHSX; nhà nước, pháp luật thuộc kiến trúc thượng tầng."
+},
+{
+"ch": 1,
+"sec": "1.2 – Sơ đồ PTSX – LLSX – QHSX",
+"lv": "nb",
+"q": "Quan hệ sản xuất bao gồm những mặt nào?",
+"o": [
+"Quan hệ sở hữu tư liệu sản xuất, quan hệ tổ chức – quản lý sản xuất và quan hệ phân phối sản phẩm",
+"Người lao động, công cụ lao động và đối tượng lao động",
+"Quan hệ giữa con người với tự nhiên",
+"Quan hệ giữa các quốc gia trong thương mại quốc tế"
+],
+"e": "QHSX là mặt xã hội của sản xuất, gồm 3 mặt: sở hữu TLSX, tổ chức – quản lý, phân phối. 'Người lao động, công cụ, đối tượng lao động' là các yếu tố của LLSX."
+},
+{
+"ch": 1,
+"sec": "1.2.2 – Quy luật kinh tế và chính sách kinh tế (Giáo trình)",
+"lv": "th",
+"q": "Phát biểu nào đúng về mối quan hệ giữa quy luật kinh tế và chính sách kinh tế?",
+"o": [
+"Chính sách kinh tế là sản phẩm chủ quan của con người, được hình thành trên cơ sở vận dụng các quy luật kinh tế",
+"Chính sách kinh tế và quy luật kinh tế đều mang tính khách quan như nhau",
+"Quy luật kinh tế được tạo ra từ các chính sách kinh tế của nhà nước",
+"Chính sách kinh tế đúng đắn có thể xóa bỏ hoạt động của quy luật kinh tế"
+],
+"e": "Quy luật là khách quan; chính sách là chủ quan. Chính sách chỉ phù hợp khi phản ánh đúng yêu cầu của quy luật. Không chính sách nào xóa bỏ được quy luật."
+},
+{
+"ch": 1,
+"sec": "1.2.2 – Hoạt động của quy luật kinh tế",
+"lv": "th",
+"q": "Quy luật giá trị chỉ tồn tại và phát huy tác dụng khi có sản xuất hàng hóa. Điều này thể hiện đặc điểm nào của quy luật kinh tế?",
+"o": [
+"Mang tính lịch sử",
+"Mang tính vĩnh viễn",
+"Hoàn toàn phụ thuộc vào ý chí con người",
+"Chỉ tác động trong lĩnh vực tiêu dùng"
+],
+"e": "Sơ đồ 'Hoạt động của quy luật kinh tế' có đặc điểm 'mang tính lịch sử': mỗi quy luật chỉ tồn tại trong những điều kiện kinh tế nhất định. Quy luật giá trị gắn với SXHH, không có SXHH thì không có quy luật giá trị."
+},
+{
+"ch": 1,
+"sec": "1.2.2 – Quy luật kinh tế và quy luật tự nhiên (Giáo trình)",
+"lv": "th",
+"q": "Điểm khác biệt cơ bản giữa quy luật kinh tế và quy luật tự nhiên là:",
+"o": [
+"Quy luật kinh tế chỉ phát sinh tác dụng thông qua hoạt động kinh tế của con người có lợi ích",
+"Quy luật kinh tế mang tính chủ quan, còn quy luật tự nhiên mang tính khách quan",
+"Quy luật kinh tế tồn tại vĩnh viễn, còn quy luật tự nhiên mang tính lịch sử",
+"Quy luật kinh tế do nhà nước ban hành, còn quy luật tự nhiên do tự nhiên tạo ra"
+],
+"e": "Cả hai đều khách quan. Khác biệt: quy luật tự nhiên tác động tự phát, còn quy luật kinh tế hoạt động 'thông qua hoạt động của con người' (đúng như sơ đồ trên slide), gắn với lợi ích của các chủ thể."
+},
+{
+"ch": 1,
+"sec": "1.2.2 – Phương pháp logic kết hợp với lịch sử",
+"lv": "th",
+"q": "C. Mác trình bày sự phát triển các hình thái giá trị từ giản đơn đến tiền tệ, vừa theo tiến trình lịch sử vừa rút ra tính tất yếu của sự ra đời của tiền. Đây là biểu hiện của phương pháp nào?",
+"o": [
+"Phương pháp logic kết hợp với lịch sử",
+"Phương pháp mô hình hóa",
+"Phương pháp thống kê",
+"Phương pháp thực nghiệm"
+],
+"e": "Phương pháp logic – lịch sử: phản ánh đúng tiến trình lịch sử nhưng gạt bỏ cái ngẫu nhiên để rút ra logic tất yếu. Ví dụ này nối Chương 1 với mục 2.1.3.1 Chương 2."
+},
+{
+"ch": 1,
+"sec": "1.2.2 – Phương pháp mô hình hóa",
+"lv": "vd",
+"q": "Khi nghiên cứu tuần hoàn tư bản, người ta biểu diễn bằng sơ đồ T – H (TLSX + SLĐ) … SX … H' – T' để thể hiện mối liên hệ giữa các giai đoạn. Đây là việc sử dụng chủ yếu phương pháp nào?",
+"o": [
+"Phương pháp mô hình hóa",
+"Phương pháp thực nghiệm",
+"Phương pháp điều tra xã hội học",
+"Phương pháp so sánh quốc tế"
+],
+"e": "Mô hình hóa là dùng sơ đồ, công thức để biểu diễn các mối liên hệ kinh tế – một trong các phương pháp nêu trên slide 1.2.2."
+},
+{
+"ch": 1,
+"sec": "1.3 – Chức năng nhận thức",
+"lv": "nb",
+"q": "Chức năng nào của KTCT Mác – Lênin cung cấp hệ thống tri thức lý luận về sự vận động của các quan hệ kinh tế và các quy luật kinh tế?",
+"o": [
+"Chức năng nhận thức",
+"Chức năng thực tiễn",
+"Chức năng tư tưởng",
+"Chức năng phương pháp luận"
+],
+"e": "Chức năng nhận thức là cung cấp tri thức về quy luật, bản chất của các quan hệ kinh tế. Khi tri thức đó được dùng để giải quyết vấn đề thực tế thì là chức năng thực tiễn."
+},
+{
+"ch": 1,
+"sec": "1.2.1 – Đối tượng nghiên cứu",
+"lv": "vd",
+"q": "Một đề tài nghiên cứu tác động của chính sách thuế thu nhập cá nhân đến quan hệ phân phối thu nhập giữa các tầng lớp dân cư. Đề tài này thuộc phạm vi đối tượng của KTCT Mác – Lênin vì:",
+"o": [
+"Nó nghiên cứu QHSX (khâu phân phối) trong tác động qua lại với kiến trúc thượng tầng",
+"Nó nghiên cứu lực lượng sản xuất (mặt tự nhiên của sản xuất)",
+"Nó nghiên cứu kỹ thuật thu thuế của cơ quan thuế",
+"Nó không thuộc phạm vi KTCT vì thuế là vấn đề pháp luật"
+],
+"e": "Chính sách thuế thuộc kiến trúc thượng tầng; phân phối thu nhập là một khâu của QHSX. KTCT M-L nghiên cứu QHSX trong tác động qua lại với kiến trúc thượng tầng, nên đề tài này thuộc phạm vi của nó."
+},
+{
+"ch": 1,
+"sec": "1.3 – Chức năng thực tiễn",
+"lv": "vd",
+"q": "Nhà nước dự trữ lúa gạo, khi giá trên thị trường tăng mạnh thì bán ra để bình ổn giá, dựa trên hiểu biết về quy luật cung – cầu. Đây là biểu hiện của:",
+"o": [
+"Vận dụng quy luật kinh tế vào thực tiễn (chức năng thực tiễn)",
+"Xóa bỏ quy luật cung – cầu bằng mệnh lệnh hành chính",
+"Chức năng tư tưởng của KTCT",
+"Sự tác động của quy luật tự nhiên"
+],
+"e": "Bán thêm hàng làm tăng cung, kéo giá xuống – đây là vận dụng (chứ không xóa bỏ) quy luật cung – cầu, tức là chức năng thực tiễn: dùng hiểu biết về quy luật để giải quyết vấn đề thực tế."
+},
+{
+"ch": 2,
+"sec": "2.1.1 – Khái niệm sản xuất hàng hóa",
+"lv": "nb",
+"q": "Sản xuất hàng hóa là:",
+"o": [
+"Kiểu tổ chức hoạt động kinh tế mà ở đó sản phẩm được sản xuất ra nhằm để trao đổi, mua bán",
+"Kiểu tổ chức kinh tế mà sản phẩm làm ra để thỏa mãn nhu cầu của chính người sản xuất",
+"Hoạt động sản xuất theo chỉ tiêu kế hoạch của nhà nước",
+"Hoạt động sản xuất có sử dụng máy móc hiện đại"
+],
+"e": "Slide 2.1.1 đặt câu hỏi 'Khái niệm SXHH?' – SXHH đối lập với sản xuất tự cấp tự túc. Mục đích trao đổi, mua bán là dấu hiệu nhận biết, không phải trình độ kỹ thuật."
+},
+{
+"ch": 2,
+"sec": "2.1.2.1 – Khái niệm hàng hóa",
+"lv": "nb",
+"q": "Hàng hóa là:",
+"o": [
+"Sản phẩm của lao động, có thể thỏa mãn nhu cầu nào đó của con người thông qua trao đổi, mua bán",
+"Mọi vật có ích cho con người",
+"Mọi sản phẩm do con người làm ra",
+"Những vật phẩm có giá trị cao trên thị trường"
+],
+"e": "Ba dấu hiệu của hàng hóa: là sản phẩm của lao động; có ích (thỏa mãn nhu cầu); được đem trao đổi, mua bán. Thiếu một dấu hiệu thì không phải hàng hóa."
+},
+{
+"ch": 2,
+"sec": "2.1.2.1 – Khái niệm hàng hóa",
+"lv": "th",
+"q": "Trường hợp nào sau đây là hàng hóa?",
+"o": [
+"Bánh mì do cửa hàng làm ra để bán",
+"Không khí trong lành ở vùng núi",
+"Rau do gia đình tự trồng để ăn",
+"Chiếc khăn tự đan để tặng bạn"
+],
+"e": "Không khí tự nhiên không phải sản phẩm của lao động; rau tự trồng để ăn và khăn tự đan để tặng không đem trao đổi, mua bán. Chỉ bánh mì làm ra để bán thỏa đủ cả ba dấu hiệu."
+},
+{
+"ch": 2,
+"sec": "2.1.2.1 – Giá trị của hàng hóa",
+"lv": "nb",
+"q": "Giá trị của hàng hóa là:",
+"o": [
+"Lao động xã hội của người sản xuất hàng hóa kết tinh trong hàng hóa",
+"Công dụng của vật phẩm có thể thỏa mãn nhu cầu của con người",
+"Tỷ lệ trao đổi giữa các hàng hóa với nhau",
+"Số tiền mà người mua trả cho hàng hóa"
+],
+"e": "Giá trị là lao động xã hội kết tinh trong hàng hóa (nội dung). Giá trị trao đổi là hình thức biểu hiện của giá trị; công dụng là giá trị sử dụng; số tiền phải trả là giá cả."
+},
+{
+"ch": 2,
+"sec": "2.1.2.1 – Hai thuộc tính của hàng hóa",
+"lv": "th",
+"q": "Phát biểu nào đúng về tính lịch sử của hai thuộc tính hàng hóa?",
+"o": [
+"Giá trị sử dụng là phạm trù vĩnh viễn; giá trị là phạm trù lịch sử, chỉ tồn tại trong sản xuất hàng hóa",
+"Giá trị là phạm trù vĩnh viễn; giá trị sử dụng là phạm trù lịch sử",
+"Cả giá trị và giá trị sử dụng đều chỉ tồn tại trong sản xuất hàng hóa",
+"Cả hai đều là phạm trù vĩnh viễn"
+],
+"e": "Vật có ích thì ở xã hội nào cũng có GTSD. Giá trị chỉ xuất hiện khi sản phẩm được sản xuất để trao đổi, nên nó gắn với SXHH – tức là phạm trù lịch sử."
+},
+{
+"ch": 2,
+"sec": "2.1.2.2 – Lao động tư nhân và lao động xã hội",
+"lv": "nb",
+"q": "Mâu thuẫn cơ bản của sản xuất hàng hóa giản đơn là mâu thuẫn giữa:",
+"o": [
+"Lao động tư nhân và lao động xã hội",
+"Lao động giản đơn và lao động phức tạp",
+"Giá trị và giá cả",
+"Cung và cầu"
+],
+"e": "Sơ đồ slide: lao động SXHH vừa là LĐ tư nhân (gắn với LĐ cụ thể) vừa là LĐ xã hội (gắn với LĐ trừu tượng). Sản phẩm của LĐ tư nhân có thể không được xã hội thừa nhận → nguy cơ khủng hoảng 'thừa'."
+},
+{
+"ch": 2,
+"sec": "2.1.2.2 – Tính hai mặt của lao động (Giáo trình)",
+"lv": "nb",
+"q": "Ai là người đầu tiên phát hiện ra tính hai mặt của lao động sản xuất hàng hóa?",
+"o": [
+"C. Mác",
+"A. Smith",
+"D. Ricardo",
+"V.I. Lênin"
+],
+"e": "C. Mác là người đầu tiên phát hiện tính hai mặt (LĐ cụ thể – LĐ trừu tượng). Phát hiện này giúp ông giải thích nguồn gốc giá trị và xây dựng học thuyết giá trị thặng dư – điều mà Smith và Ricardo chưa làm được."
+},
+{
+"ch": 2,
+"sec": "2.1.2.3 – Lượng giá trị (c + v + m)",
+"lv": "nb",
+"q": "Cấu thành lượng giá trị của một đơn vị hàng hóa gồm:",
+"o": [
+"Hao phí lao động quá khứ (giá trị TLSX – c) và hao phí lao động mới kết tinh thêm (v + m)",
+"Chỉ gồm tiền công trả cho người lao động",
+"Chỉ gồm giá trị máy móc và nguyên liệu",
+"Giá cả thị trường cộng với lợi nhuận"
+],
+"e": "Slide 2.1.2.3 ghi (C + V + M): c là giá trị TLSX chuyển vào (lao động quá khứ); v + m là giá trị mới do lao động sống tạo ra."
+},
+{
+"ch": 2,
+"sec": "2.1.2.3 – Lượng giá trị và năng suất lao động",
+"lv": "nb",
+"q": "Lượng giá trị của một đơn vị hàng hóa:",
+"o": [
+"Tỷ lệ thuận với lượng lao động hao phí và tỷ lệ nghịch với năng suất lao động",
+"Tỷ lệ nghịch với lượng lao động hao phí và tỷ lệ thuận với năng suất lao động",
+"Tỷ lệ thuận với cường độ lao động",
+"Không phụ thuộc vào năng suất lao động"
+],
+"e": "Năng suất tăng thì cùng một hao phí lao động làm ra nhiều sản phẩm hơn, nên giá trị mỗi đơn vị giảm. Cường độ lao động không làm thay đổi giá trị 1 đơn vị sản phẩm."
+},
+{
+"ch": 2,
+"sec": "2.1.2.3 – Năng suất lao động (Giáo trình)",
+"lv": "th",
+"q": "Yếu tố nào KHÔNG phải là nhân tố ảnh hưởng đến năng suất lao động?",
+"o": [
+"Cường độ lao động",
+"Trình độ khéo léo (thành thạo) của người lao động",
+"Mức độ phát triển của khoa học – công nghệ và mức độ ứng dụng vào sản xuất",
+"Quy mô, hiệu suất của tư liệu sản xuất và các điều kiện tự nhiên"
+],
+"e": "Nhân tố ảnh hưởng đến NSLĐ: trình độ người lao động, khoa học – công nghệ, tổ chức quản lý, quy mô và hiệu suất TLSX, điều kiện tự nhiên. Cường độ lao động là một nhân tố riêng ảnh hưởng đến lượng giá trị (slide liệt kê 3 nhân tố riêng biệt) – không phải nguyên nhân làm tăng NSLĐ."
+},
+{
+"ch": 2,
+"sec": "2.1.2.3 – Thời gian lao động xã hội cần thiết",
+"lv": "vd",
+"q": "Thời gian lao động xã hội cần thiết để sản xuất 1 sản phẩm X là 2 giờ. Doanh nghiệp A nhờ máy móc tốt chỉ mất 1,5 giờ/sản phẩm. Trên thị trường, sản phẩm của doanh nghiệp A được trao đổi theo lượng giá trị ứng với:",
+"o": [
+"2 giờ – A thu được phần lợi thế do giá trị cá biệt thấp hơn giá trị xã hội",
+"1,5 giờ – vì giá trị do hao phí lao động cá biệt của A quyết định",
+"1,75 giờ – trung bình cộng của hai mức hao phí",
+"3,5 giờ – tổng hai mức hao phí"
+],
+"e": "Hàng hóa trao đổi theo giá trị XÃ HỘI (TGLĐXHCT), không theo giá trị cá biệt. Người có hao phí cá biệt thấp hơn sẽ có lợi – đây là cơ sở để quy luật giá trị kích thích cải tiến kỹ thuật."
+},
+{
+"ch": 2,
+"sec": "2.1.2.3 – Thời gian lao động xã hội cần thiết",
+"lv": "vd",
+"q": "Ba nhóm sản xuất hàng hóa Y: Nhóm I hao phí 3 giờ/sp, cung 900 sp; Nhóm II hao phí 5 giờ/sp, cung 100 sp; Nhóm III hao phí 6 giờ/sp, cung 50 sp. Thời gian lao động xã hội cần thiết gần nhất với:",
+"o": [
+"3 giờ",
+"5 giờ",
+"6 giờ",
+"4,67 giờ"
+],
+"e": "Nhóm I cung cấp đại bộ phận hàng hóa (900/1.050 sp) nên hao phí của nhóm I quyết định – khoảng 3 giờ. Kiểm tra bình quân gia quyền: (3×900 + 5×100 + 6×50)/1.050 ≈ 3,33 giờ. Còn 4,67 giờ là trung bình cộng giản đơn – cách tính sai vì không tính đến sản lượng."
+},
+{
+"ch": 2,
+"sec": "2.1.2.3 – Mức độ phức tạp của lao động",
+"lv": "vd",
+"q": "Giả sử 1 giờ lao động phức tạp của kỹ sư bằng 3 giờ lao động giản đơn. Trong 8 giờ làm việc, kỹ sư tạo ra lượng giá trị tương đương bao nhiêu giờ lao động giản đơn?",
+"o": [
+"24 giờ",
+"8 giờ",
+"11 giờ",
+"2,67 giờ"
+],
+"e": "Lao động phức tạp là bội số của lao động giản đơn: 8 × 3 = 24 giờ lao động giản đơn. Vì vậy, trong cùng thời gian, lao động phức tạp tạo ra nhiều giá trị hơn (slide 'Mức độ phức tạp của lao động')."
+},
+{
+"ch": 2,
+"sec": "2.1.3.1 – Nguồn gốc và bản chất của tiền tệ",
+"lv": "nb",
+"q": "Bản chất của tiền tệ là:",
+"o": [
+"Một hàng hóa đặc biệt được tách ra làm vật ngang giá chung thống nhất cho các hàng hóa khác, thể hiện lao động xã hội và quan hệ giữa những người sản xuất hàng hóa",
+"Một ký hiệu do nhà nước tùy ý đặt ra, không liên quan đến hàng hóa",
+"Một loại tài sản chỉ có giá trị sử dụng, không có giá trị",
+"Phương tiện do ngân hàng tạo ra để thu lợi tức"
+],
+"e": "Tiền tệ là sản phẩm của quá trình phát triển các hình thái giá trị (slide 2.1.3.1): một hàng hóa được tách ra làm vật ngang giá chung cố định, phản ánh quan hệ giữa những người sản xuất hàng hóa."
+},
+{
+"ch": 2,
+"sec": "2.1.3.1 – Hình thái giá trị giản đơn",
+"lv": "th",
+"q": "Trong phương trình 1 m vải = 10 kg thóc, phát biểu nào đúng?",
+"o": [
+"Vải ở hình thái giá trị tương đối; thóc ở hình thái ngang giá",
+"Vải ở hình thái ngang giá; thóc ở hình thái giá trị tương đối",
+"Cả vải và thóc đều ở hình thái ngang giá chung",
+"Thóc đóng vai trò tiền tệ"
+],
+"e": "Hàng hóa đứng đầu phương trình (vải) có giá trị được biểu hiện ở hàng hóa kia → hình thái tương đối. Hàng hóa dùng làm vật biểu hiện (thóc) → hình thái ngang giá. Đây là hình thái giản đơn, ngẫu nhiên – chưa có tiền."
+},
+{
+"ch": 2,
+"sec": "2.1.3.1 – Hình thái chung",
+"lv": "th",
+"q": "Đặc điểm của hình thái chung của giá trị là:",
+"o": [
+"Giá trị của mọi hàng hóa được biểu hiện ở một hàng hóa đóng vai trò vật ngang giá chung, nhưng vật ngang giá chung chưa cố định ở một hàng hóa nhất định",
+"Giá trị của một hàng hóa được biểu hiện ở nhiều hàng hóa khác nhau",
+"Vật ngang giá chung đã cố định ở vàng hoặc bạc",
+"Trao đổi diễn ra hoàn toàn ngẫu nhiên giữa hai hàng hóa"
+],
+"e": "Thứ tự: giản đơn (ngẫu nhiên) → đầy đủ/mở rộng (một hàng hóa biểu hiện ở nhiều hàng hóa) → chung (có vật ngang giá chung nhưng chưa cố định, mỗi vùng một khác) → tiền tệ (cố định ở vàng, bạc)."
+},
+{
+"ch": 2,
+"sec": "2.1.3.2 – Chức năng thước đo giá trị",
+"lv": "nb",
+"q": "Giá trị của hàng hóa được biểu hiện bằng tiền gọi là:",
+"o": [
+"Giá cả hàng hóa",
+"Giá trị trao đổi",
+"Giá trị sử dụng",
+"Lợi nhuận"
+],
+"e": "Khi tiền làm chức năng thước đo giá trị, giá trị hàng hóa được biểu hiện bằng một lượng tiền nhất định – đó là giá cả. Giá trị trao đổi là tỷ lệ trao đổi giữa hai hàng hóa nói chung."
+},
+{
+"ch": 2,
+"sec": "2.1.3.2 – Chức năng thước đo giá trị",
+"lv": "vd",
+"q": "Cửa hàng niêm yết trên mác áo: 'Giá 300.000 đồng'. Lúc này tiền đang thực hiện chức năng nào?",
+"o": [
+"Thước đo giá trị",
+"Phương tiện lưu thông",
+"Phương tiện thanh toán",
+"Phương tiện cất trữ"
+],
+"e": "Ghi giá là dùng tiền để đo và biểu hiện giá trị của chiếc áo; chưa cần có tiền thật (tiền 'trong ý niệm'). Khi khách trả tiền và nhận áo ngay thì tiền mới làm chức năng phương tiện lưu thông."
+},
+{
+"ch": 2,
+"sec": "2.1.3.2 – Chức năng phương tiện cất trữ",
+"lv": "vd",
+"q": "Bà B mua vàng miếng cất trong két để dành khi cần. Vàng (tiền) đang thực hiện chức năng nào?",
+"o": [
+"Phương tiện cất trữ",
+"Phương tiện thanh toán",
+"Thước đo giá trị",
+"Tiền tệ thế giới"
+],
+"e": "Tiền được rút khỏi lưu thông và cất giữ như một đại biểu của của cải xã hội → phương tiện cất trữ. Chỉ tiền đủ giá trị (vàng, bạc) mới thực hiện tốt chức năng này."
+},
+{
+"ch": 2,
+"sec": "2.1.3.2 – Chức năng tiền tệ thế giới",
+"lv": "vd",
+"q": "Một doanh nghiệp Việt Nam dùng USD để thanh toán tiền nhập khẩu máy móc từ đối tác ở Đức. Tiền đang thực hiện chức năng nào?",
+"o": [
+"Tiền tệ thế giới",
+"Phương tiện cất trữ",
+"Thước đo giá trị",
+"Phương tiện lưu thông trong nước"
+],
+"e": "Khi trao đổi vượt ra ngoài biên giới quốc gia, tiền làm chức năng tiền tệ thế giới: phương tiện mua bán, thanh toán quốc tế. Đồng tiền dùng phải được thừa nhận rộng rãi trên thế giới."
+},
+{
+"ch": 2,
+"sec": "2.1.3 – Giá cả và giá trị của tiền",
+"lv": "th",
+"q": "Phát biểu nào KHÔNG đúng về các nhân tố ảnh hưởng đến giá cả hàng hóa?",
+"o": [
+"Giá cả hàng hóa tỷ lệ thuận với giá trị của tiền",
+"Giá cả hàng hóa tỷ lệ thuận với giá trị hàng hóa",
+"Quan hệ cung – cầu làm giá cả lên xuống xoay quanh giá trị",
+"Cạnh tranh cũng ảnh hưởng đến giá cả"
+],
+"e": "Giá cả tỷ lệ thuận với giá trị HÀNG HÓA nhưng tỷ lệ NGHỊCH với giá trị của TIỀN: tiền mất giá (lạm phát) thì giá cả tăng."
+},
+{
+"ch": 2,
+"sec": "2.1.3 – Tiền giấy (Giáo trình)",
+"lv": "th",
+"q": "Phát biểu nào đúng về tiền giấy?",
+"o": [
+"Tiền giấy là ký hiệu giá trị do nhà nước phát hành và buộc xã hội công nhận; nếu phát hành quá mức cần thiết sẽ dẫn tới lạm phát",
+"Tiền giấy có giá trị thực bằng giá trị in trên mặt tờ tiền",
+"Tiền giấy có thể phát hành không giới hạn mà không ảnh hưởng đến giá cả",
+"Tiền giấy thực hiện chức năng cất trữ tốt hơn vàng"
+],
+"e": "Giá trị thực của tờ tiền giấy rất nhỏ; nó chỉ là ký hiệu giá trị. Lượng tiền giấy phải tuân theo quy luật lưu thông tiền tệ; phát hành quá mức thì mỗi đơn vị tiền đại diện cho ít giá trị hơn → giá cả tăng."
+},
+{
+"ch": 2,
+"sec": "2.1.4.2 – Trao đổi các yếu tố khác hàng hóa thông thường",
+"lv": "th",
+"q": "Điểm chung của quyền sử dụng đất, thương hiệu, chứng khoán khi tham gia trao đổi trên thị trường là gì?",
+"o": [
+"Chúng có giá cả, có thể trao đổi, mua bán, nhưng giá cả không do hao phí lao động trực tiếp sản xuất ra chúng quyết định",
+"Chúng là hàng hóa thông thường, giá trị do thời gian lao động xã hội cần thiết quyết định",
+"Chúng không có giá cả và không thể mua bán",
+"Chúng chỉ được trao đổi giữa các cơ quan nhà nước"
+],
+"e": "Slide 2.1.4.2 nêu 3 trường hợp: trao đổi quyền sử dụng đất, thương hiệu (danh tiếng), chứng khoán và giấy tờ có giá. Đây là các 'yếu tố khác hàng hóa thông thường': có giá cả nhưng không phải kết quả trực tiếp của hao phí lao động."
+},
+{
+"ch": 2,
+"sec": "2.1.4.1 – Dịch vụ",
+"lv": "nb",
+"q": "Trường hợp nào sau đây là hàng hóa vô hình (dịch vụ)?",
+"o": [
+"Dịch vụ vận tải hành khách",
+"Bộ bàn ghế gỗ",
+"Quyển sách in",
+"Chiếc bút bi"
+],
+"e": "Bảng so sánh trên slide: HH hữu hình có cấu trúc vật lý (VD: bàn ghế, sách, bút); HH vô hình không có cấu trúc vật lý, sản xuất và tiêu dùng diễn ra đồng thời (VD: vận tải, giáo dục, y tế)."
+},
+{
+"ch": 2,
+"sec": "2.2.2.1 – Khái niệm nền KTTT",
+"lv": "nb",
+"q": "Nền kinh tế thị trường là:",
+"o": [
+"Nền kinh tế được vận hành theo cơ chế thị trường, trong đó mọi quan hệ sản xuất và trao đổi đều thông qua thị trường, chịu sự tác động, điều tiết của các quy luật thị trường",
+"Nền kinh tế mà nhà nước quyết định toàn bộ việc sản xuất cái gì, như thế nào, cho ai",
+"Nền kinh tế tự cung tự cấp, ít trao đổi",
+"Nền kinh tế chỉ có một hình thức sở hữu duy nhất"
+],
+"e": "Nền KTTT là nền kinh tế vận hành theo cơ chế thị trường – giai đoạn phát triển cao của kinh tế hàng hóa. Phương án thứ hai mô tả kinh tế kế hoạch hóa tập trung."
+},
+{
+"ch": 2,
+"sec": "2.2.2.1 – Đặc trưng của nền KTTT",
+"lv": "nb",
+"q": "Đâu là một đặc trưng của nền kinh tế thị trường?",
+"o": [
+"Thị trường đóng vai trò quyết định trong việc phân bổ các nguồn lực",
+"Nhà nước định giá cho mọi hàng hóa",
+"Chỉ có một hình thức sở hữu nhà nước",
+"Nền kinh tế đóng cửa, hạn chế giao lưu với bên ngoài"
+],
+"e": "Slide nêu 3 đặc trưng: đa dạng chủ thể và hình thức sở hữu; thị trường đóng vai trò quyết định trong phân bổ nguồn lực; giá cả hình thành theo nguyên tắc thị trường."
+},
+{
+"ch": 2,
+"sec": "2.2.2.1 – Ưu thế của nền KTTT",
+"lv": "th",
+"q": "Điều nào KHÔNG phải là ưu thế của nền kinh tế thị trường?",
+"o": [
+"Tự khắc phục được mọi rủi ro khủng hoảng kinh tế",
+"Luôn tạo động lực cho sự sáng tạo của các chủ thể",
+"Phát huy tốt các tiềm năng của mọi chủ thể, vùng miền",
+"Tạo ra phương thức để thỏa mãn tối đa nhu cầu của con người"
+],
+"e": "Ngược lại, 'luôn tiềm ẩn rủi ro khủng hoảng' là khuyết tật của KTTT, và bản thân thị trường không tự khắc phục được. Ba phương án còn lại là 3 ưu thế trên slide."
+},
+{
+"ch": 2,
+"sec": "2.2.2.1 – Khuyết tật của nền KTTT",
+"lv": "th",
+"q": "Vì sao trong nền kinh tế thị trường vẫn cần vai trò quản lý của nhà nước?",
+"o": [
+"Vì nền KTTT có những khuyết tật (khủng hoảng, ô nhiễm môi trường, phân hóa xã hội) mà bản thân thị trường không tự khắc phục được",
+"Vì thị trường không có khả năng phân bổ bất kỳ nguồn lực nào",
+"Vì nhà nước cần thay thế hoàn toàn cơ chế thị trường",
+"Vì các quy luật kinh tế chỉ hoạt động khi có nhà nước"
+],
+"e": "Slide khuyết tật: rủi ro khủng hoảng; cạn kiệt TNTN, suy thoái môi trường; phân hóa xã hội sâu sắc. Nhà nước (một chủ thể trong mục 2.3) quản lý vĩ mô để khắc phục chứ không thay thế thị trường."
+},
+{
+"ch": 2,
+"sec": "2.2.2.1 – Khuyết tật của nền KTTT",
+"lv": "vd",
+"q": "Để giảm chi phí, một nhà máy xả nước thải chưa xử lý ra sông, gây ô nhiễm nghiêm trọng. Hiện tượng này phản ánh khuyết tật nào của nền KTTT?",
+"o": [
+"Cạn kiệt tài nguyên thiên nhiên, suy thoái môi trường",
+"Luôn tạo động lực cho sự sáng tạo",
+"Phân hóa xã hội sâu sắc",
+"Rủi ro khủng hoảng tài chính"
+],
+"e": "Chạy theo lợi nhuận, các chủ thể có thể khai thác, gây hại cho môi trường – khuyết tật thứ hai trên slide. Đây là lý do cần nhà nước điều tiết, ban hành và thực thi quy định về môi trường."
+},
+{
+"ch": 2,
+"sec": "2.2.2.2 – Tác động của quy luật giá trị",
+"lv": "th",
+"q": "Thương lái thu mua thanh long ở vùng đang được mùa, giá rẻ để chở lên các thành phố lớn, nơi giá cao hơn. Đây là biểu hiện tác động nào của quy luật giá trị?",
+"o": [
+"Điều tiết lưu thông hàng hóa từ nơi giá thấp đến nơi giá cao",
+"Điều tiết sản xuất – chuyển yếu tố sản xuất sang ngành khác",
+"Kích thích cải tiến kỹ thuật",
+"Phân hóa giàu nghèo"
+],
+"e": "Slide tác động của quy luật giá trị: điều tiết SX (chuyển yếu tố SX giữa các ngành) và điều tiết LƯU THÔNG (chuyển hàng hóa từ nơi giá thấp đến nơi giá cao). Ở đây là di chuyển hàng hóa, nên là điều tiết lưu thông."
+},
+{
+"ch": 2,
+"sec": "2.2.2.2 – Tác động của quy luật giá trị",
+"lv": "th",
+"q": "Trong cùng một làng nghề, hộ A đầu tư máy móc nên chi phí thấp, ngày càng giàu; hộ B làm thủ công, chi phí cao, thua lỗ phải bỏ nghề. Đây là biểu hiện tác động nào của quy luật giá trị?",
+"o": [
+"Phân hóa những người sản xuất thành giàu – nghèo",
+"Điều tiết lưu thông hàng hóa",
+"Làm cân bằng thu nhập giữa các hộ sản xuất",
+"Xóa bỏ cạnh tranh trong làng nghề"
+],
+"e": "Slide: những người có điều kiện SX thuận lợi, thắng thế trong cạnh tranh thì giàu lên; người không có điều kiện thuận lợi, gặp rủi ro thì thua lỗ, phá sản. Đây là tác động thứ ba – phân hóa giàu nghèo."
+},
+{
+"ch": 2,
+"sec": "2.2.2.2 – Quy luật cạnh tranh (Giáo trình)",
+"lv": "th",
+"q": "Kết quả của cạnh tranh trong nội bộ ngành và cạnh tranh giữa các ngành lần lượt là:",
+"o": [
+"Hình thành giá trị thị trường; hình thành lợi nhuận bình quân",
+"Hình thành lợi nhuận bình quân; hình thành giá trị thị trường",
+"Hình thành địa tô; hình thành lợi tức",
+"Hình thành tiền công; hình thành giá trị thặng dư"
+],
+"e": "Cạnh tranh trong nội bộ ngành (cùng một loại hàng) dẫn đến một giá trị thị trường thống nhất. Cạnh tranh giữa các ngành (di chuyển tư bản) dẫn đến tỷ suất lợi nhuận bình quân – nội dung mục 3.3.1.4, Chương 3."
+},
+{
+"ch": 2,
+"sec": "2.2.2.2 – Quy luật cạnh tranh (vai trò)",
+"lv": "vd",
+"q": "Hành vi nào sau đây là biểu hiện tiêu cực của cạnh tranh (cạnh tranh không lành mạnh)?",
+"o": [
+"Làm hàng giả, nhái nhãn hiệu của doanh nghiệp khác",
+"Đầu tư công nghệ mới để hạ giá thành",
+"Cải tiến mẫu mã, tăng thời gian bảo hành",
+"Giảm giá bán nhờ tiết kiệm chi phí"
+],
+"e": "Slide: vai trò tích cực – động lực thúc đẩy SX phát triển; tiêu cực – cạnh tranh không lành mạnh gây tổn hại lợi ích XH, cộng đồng. Làm hàng giả xâm phạm quyền lợi người tiêu dùng và doanh nghiệp chân chính."
+},
+{
+"ch": 2,
+"sec": "2.2.2.2 – Quy luật cung cầu",
+"lv": "th",
+"q": "Yếu tố nào sau đây là yếu tố xác định CẦU, không phải yếu tố xác định CUNG (theo slide)?",
+"o": [
+"Thị hiếu người tiêu dùng",
+"Chi phí sản xuất",
+"Kỹ thuật – công nghệ",
+"Năng lực sản xuất của doanh nghiệp"
+],
+"e": "Slide quy luật cung cầu: yếu tố xác định cầu – giá cả, thu nhập, thị hiếu…; yếu tố xác định cung – giá cả, chi phí sản xuất, kỹ thuật – công nghệ… Giá cả là yếu tố chung của cả hai."
+},
+{
+"ch": 2,
+"sec": "2.2.2.2 – Lạm phát (khái niệm)",
+"lv": "nb",
+"q": "Lạm phát là:",
+"o": [
+"Tình trạng mức giá chung của mọi hàng hóa tăng lên liên tục trong một thời gian nhất định",
+"Tình trạng giá một mặt hàng tăng đột biến trong một ngày",
+"Tình trạng giá cả giảm liên tục",
+"Tình trạng ngân hàng tăng lãi suất cho vay"
+],
+"e": "Hai dấu hiệu trên slide: (1) mức giá CHUNG (không phải một mặt hàng) và (2) tăng LIÊN TỤC trong một thời gian nhất định."
+},
+{
+"ch": 2,
+"sec": "2.2.2.2 – Lạm phát",
+"lv": "th",
+"q": "Vì sao tích cực gửi tiền vào ngân hàng 'vừa ích nước, vừa lợi nhà' khi có nguy cơ lạm phát?",
+"o": [
+"Vì giảm lượng tiền nhàn rỗi trong lưu thông, góp phần kiềm chế lạm phát và tạo nguồn vốn cho sản xuất; người gửi nhận được lãi",
+"Vì gửi tiền làm tăng lượng tiền trong lưu thông, kích thích giá cả tăng",
+"Vì ngân hàng sẽ in thêm tiền cho người gửi",
+"Vì gửi tiền làm giá trị hàng hóa tăng lên"
+],
+"e": "Câu hỏi thảo luận trên slide lạm phát. Theo quy luật lưu thông tiền tệ, lượng tiền trong lưu thông giảm thì áp lực tăng giá giảm. Tiền gửi được ngân hàng cho vay để sản xuất kinh doanh, còn người gửi hưởng lợi tức."
+},
+{
+"ch": 2,
+"sec": "2.2.2.2 – Quy luật lưu thông tiền tệ và lạm phát",
+"lv": "vd",
+"q": "Tổng giá cả hàng hóa lưu thông là 1.200 nghìn tỷ đồng, số vòng quay trung bình của tiền là 4. Nếu nhà nước phát hành 600 nghìn tỷ đồng tiền giấy, điều gì có xu hướng xảy ra?",
+"o": [
+"Lượng tiền cần thiết chỉ là 300 nghìn tỷ; phát hành gấp đôi khiến mỗi đơn vị tiền chỉ còn đại diện cho 1/2 giá trị ban đầu, giá cả có xu hướng tăng (lạm phát)",
+"Lượng tiền cần thiết là 4.800 nghìn tỷ nên phát hành 600 nghìn tỷ là thiếu tiền",
+"Lượng tiền cần thiết là 300 nghìn tỷ; phát hành dư không ảnh hưởng đến giá cả",
+"Lượng tiền cần thiết là 600 nghìn tỷ nên lưu thông ổn định"
+],
+"e": "M = 1.200 / 4 = 300 nghìn tỷ. Phát hành 600 nghìn tỷ = gấp đôi mức cần thiết → tiền giấy mất giá, mức giá chung có xu hướng tăng. Đây là cơ chế gây lạm phát theo quy luật lưu thông tiền tệ."
+},
+{
+"ch": 2,
+"sec": "2.3 – Người sản xuất",
+"lv": "nb",
+"q": "Theo sơ đồ vai trò các chủ thể, 'người sản xuất' bao gồm:",
+"o": [
+"Nhà sản xuất, nhà đầu tư, kinh doanh hàng hóa, dịch vụ… gọi chung là doanh nghiệp",
+"Cá nhân, hộ gia đình mua hàng để tiêu dùng",
+"Thương nhân và người môi giới",
+"Các cơ quan quản lý nhà nước"
+],
+"e": "Người SX: tổ chức SX và cung ứng HH, DV ra thị trường; quyền lợi – có thu nhập chính đáng; nhiệm vụ – thỏa mãn nhu cầu XH, thực hiện trách nhiệm XH. Cá nhân, hộ gia đình là người TD; thương nhân, môi giới là chủ thể trung gian."
+},
+{
+"ch": 2,
+"sec": "2.3 – Nhà nước",
+"lv": "th",
+"q": "Vai trò nào sau đây chỉ nhà nước mới có, khác với các chủ thể còn lại trên thị trường?",
+"o": [
+"Là nhà quản lý vĩ mô nền kinh tế, hướng tới các mục tiêu lợi ích kinh tế, chính trị, quốc phòng, giáo dục…",
+"Là người tiêu dùng hàng hóa, dịch vụ",
+"Là người sản xuất, cung ứng dịch vụ",
+"Là người mua bán trên thị trường"
+],
+"e": "Sơ đồ 'Nhà nước': nhà nước vừa là người tiêu dùng, nhà SX, cung ứng DV, vừa là nhà quản lý vĩ mô. Ba vai trò đầu các chủ thể khác cũng có; vai trò quản lý vĩ mô thì chỉ nhà nước có."
+},
+{
+"ch": 3,
+"sec": "3.1.1.2 – Sức lao động và lao động",
+"lv": "nb",
+"q": "Sức lao động là:",
+"o": [
+"Toàn bộ những năng lực thể chất và tinh thần tồn tại trong một cơ thể con người đang sống, được người đó đem ra vận dụng trong quá trình lao động",
+"Sự vận dụng năng lực của con người vào quá trình sản xuất",
+"Số giờ làm việc của người công nhân trong một ngày",
+"Tiền công mà người công nhân nhận được"
+],
+"e": "Slide 'Sức lao động và lao động': SLĐ là năng lực (khả năng); LAO ĐỘNG là sự vận dụng SLĐ vào quá trình sản xuất (hoạt động). Phương án thứ hai là định nghĩa lao động – dễ nhầm."
+},
+{
+"ch": 3,
+"sec": "3.1.1.2 – Sức lao động và lao động",
+"lv": "th",
+"q": "Trên thị trường, nhà tư bản mua cái gì của người công nhân?",
+"o": [
+"Sức lao động – vì lao động là sự tiêu dùng sức lao động, chỉ diễn ra trong sản xuất, không tồn tại trước để mua",
+"Lao động – vì tiền công trả theo thời gian làm việc",
+"Sản phẩm do công nhân làm ra",
+"Tư liệu sản xuất của công nhân"
+],
+"e": "Lao động không phải hàng hóa và không có giá trị; cái được mua bán là SLĐ. Vẻ ngoài 'trả theo giờ làm' khiến tiền công trông giống giá cả của lao động (xem mục 3.1.1.5)."
+},
+{
+"ch": 3,
+"sec": "3.1.1.2 – Giá trị của hàng hóa sức lao động",
+"lv": "th",
+"q": "Phát biểu nào đúng về xu hướng biến đổi của giá trị hàng hóa sức lao động?",
+"o": [
+"Chịu tác động của hai xu hướng đối lập: tăng do nhu cầu về lao động phức tạp và nhu cầu sinh hoạt tăng; giảm do NSLĐ tăng làm giá tư liệu sinh hoạt giảm",
+"Luôn giảm theo thời gian vì máy móc thay thế con người",
+"Luôn tăng và không chịu tác động của năng suất lao động",
+"Không thay đổi trong suốt quá trình phát triển của CNTB"
+],
+"e": "Slide 3.1.1.2 nêu rõ hai xu hướng đối lập này. Giá trị SLĐ biểu hiện bằng tiền gọi là giá cả SLĐ (tiền lương/tiền công)."
+},
+{
+"ch": 3,
+"sec": "3.1.1.3 – Đặc điểm của quá trình SX GTTD",
+"lv": "nb",
+"q": "Đặc điểm nào KHÔNG thuộc quá trình sản xuất giá trị thặng dư trong CNTB?",
+"o": [
+"Sản phẩm làm ra thuộc sở hữu của người công nhân",
+"Người công nhân làm việc dưới sự kiểm soát của nhà tư bản",
+"Sản phẩm làm ra thuộc sở hữu của nhà tư bản",
+"Là sự thống nhất giữa quá trình sản xuất ra giá trị sử dụng với quá trình tạo ra giá trị và GTTD"
+],
+"e": "Slide 3.1.1.3 nêu 3 đặc điểm: công nhân làm việc dưới sự kiểm soát của nhà TB; sản phẩm thuộc sở hữu của nhà TB; thống nhất giữa sản xuất GTSD với tạo giá trị và GTTD."
+},
+{
+"ch": 3,
+"sec": "3.1.1.3 – Kết luận: Ngày lao động",
+"lv": "nb",
+"q": "Thời gian lao động tất yếu là:",
+"o": [
+"Phần thời gian của ngày lao động mà người công nhân tạo ra một lượng giá trị ngang bằng với giá trị sức lao động",
+"Toàn bộ ngày lao động của người công nhân",
+"Phần thời gian vượt khỏi thời gian lao động thặng dư",
+"Thời gian cần thiết để nhà tư bản mua nguyên vật liệu"
+],
+"e": "Ngày LĐ = thời gian lao động tất yếu (TGLĐTY – tạo ra giá trị bằng giá trị SLĐ, tức v) + thời gian lao động thặng dư (TGLĐTD – tạo ra m)."
+},
+{
+"ch": 3,
+"sec": "3.1.1.3 – Kết luận: Giá trị của HH gồm 2 phần",
+"lv": "th",
+"q": "Trong quá trình sản xuất, giá trị của tư liệu sản xuất được bảo tồn và chuyển vào sản phẩm nhờ yếu tố nào, còn giá trị mới được tạo ra nhờ yếu tố nào?",
+"o": [
+"Nhờ lao động cụ thể của công nhân; giá trị mới do lao động trừu tượng tạo ra",
+"Nhờ lao động trừu tượng; giá trị mới do lao động cụ thể tạo ra",
+"Nhờ máy móc tự chuyển giá trị; giá trị mới do máy móc tạo ra",
+"Nhờ nhà tư bản quản lý; giá trị mới do vốn tạo ra"
+],
+"e": "Kết luận slide 3.1.1.3: giá trị TLSX nhờ LĐ CỤ THỂ mà được bảo tồn và dịch chuyển; giá trị mới do LĐ TRỪU TƯỢNG tạo ra. Đây là cơ sở để chia tư bản thành c và v."
+},
+{
+"ch": 3,
+"sec": "3.1.1.4 – Khái niệm tư bản",
+"lv": "nb",
+"q": "Theo bài giảng, tư bản là:",
+"o": [
+"Giá trị mang lại giá trị thặng dư bằng cách bóc lột sức lao động của người công nhân làm thuê; tư bản biểu hiện một quan hệ sản xuất",
+"Mọi khoản tiền mà một người sở hữu",
+"Mọi tư liệu sản xuất như máy móc, nhà xưởng",
+"Tiền gửi tiết kiệm trong ngân hàng của hộ gia đình"
+],
+"e": "Tiền hay máy móc tự nó chưa phải là tư bản. Chúng chỉ trở thành tư bản khi được dùng để bóc lột lao động làm thuê, mang lại GTTD – tức là khi gắn với một quan hệ sản xuất nhất định."
+},
+{
+"ch": 3,
+"sec": "3.1.2 – Bản chất của giá trị thặng dư",
+"lv": "th",
+"q": "Một doanh nghiệp thay toàn bộ công nhân bằng máy móc tự động. Theo lý luận của C. Mác, phát biểu nào đúng?",
+"o": [
+"Máy móc không tạo ra GTTD; giá trị của máy chỉ được chuyển dần vào sản phẩm, GTTD được tạo ra bằng lao động sống",
+"Máy móc hiện đại tự tạo ra giá trị thặng dư lớn hơn công nhân",
+"Máy móc thuộc tư bản khả biến vì nó làm tăng sản lượng",
+"Giá trị thặng dư do nhà tư bản tạo ra nhờ đầu tư máy móc"
+],
+"e": "Slide bản chất GTTD: 'GTTD được tạo ra bằng lao động sống chứ không phải do máy móc sinh ra'. Máy móc là tư bản bất biến (c); chỉ v (SLĐ) mới 'lớn lên' và tạo ra m."
+},
+{
+"ch": 3,
+"sec": "3.1.2 – Bản chất của giá trị thặng dư",
+"lv": "nb",
+"q": "Nếu giả định xã hội chỉ có hai giai cấp là tư sản và công nhân, thì GTTD mang bản chất kinh tế – xã hội là:",
+"o": [
+"Quan hệ giai cấp – quan hệ bóc lột",
+"Quan hệ hợp tác bình đẳng",
+"Quan hệ trao đổi ngang giá",
+"Quan hệ giữa con người với tự nhiên"
+],
+"e": "Slide 3.1.2: GTTD là kết quả của quá trình tạo ra và làm tăng giá trị; về mặt xã hội, nó phản ánh quan hệ giai cấp – quan hệ bóc lột giữa tư sản và công nhân làm thuê."
+},
+{
+"ch": 3,
+"sec": "3.1.2 – Tỷ suất giá trị thặng dư",
+"lv": "vd",
+"q": "Ngày lao động 8 giờ, tỷ suất giá trị thặng dư m' = 300%. Thời gian lao động tất yếu và thời gian lao động thặng dư lần lượt là:",
+"o": [
+"2 giờ và 6 giờ",
+"6 giờ và 2 giờ",
+"4 giờ và 4 giờ",
+"3 giờ và 5 giờ"
+],
+"e": "m' = t'/t = 300% → t' = 3t; t + t' = 8 → 4t = 8 → t = 2 giờ, t' = 6 giờ. Bẫy: đảo ngược tỷ lệ thành t = 6."
+},
+{
+"ch": 3,
+"sec": "3.1.2 – Khối lượng giá trị thặng dư",
+"lv": "vd",
+"q": "Một nhà tư bản thuê công nhân với tổng tư bản khả biến V = 50.000 USD, tỷ suất GTTD m' = 200%. Khối lượng giá trị thặng dư M là:",
+"o": [
+"100.000 USD",
+"25.000 USD",
+"250.000 USD",
+"52.000 USD"
+],
+"e": "M = m' × V = 200% × 50.000 = 100.000 USD. M phản ánh QUY MÔ bóc lột; m' phản ánh TRÌNH ĐỘ bóc lột."
+},
+{
+"ch": 3,
+"sec": "3.1.2 – Tỷ suất và khối lượng GTTD",
+"lv": "vd",
+"q": "Tư bản ứng trước 1.000.000 USD, cấu tạo c : v = 4 : 1, tỷ suất GTTD m' = 150%. Giá trị thặng dư thu được là:",
+"o": [
+"300.000 USD",
+"1.500.000 USD",
+"1.200.000 USD",
+"200.000 USD"
+],
+"e": "v = 1.000.000 × 1/5 = 200.000 USD; m = m' × v = 150% × 200.000 = 300.000 USD. Bẫy: nhân m' với toàn bộ tư bản (c + v), trong khi chỉ v mới tạo ra m."
+},
+{
+"ch": 3,
+"sec": "3.1.3 – Giới hạn của ngày lao động",
+"lv": "nb",
+"q": "Giới hạn của ngày lao động trong phương pháp sản xuất GTTD tuyệt đối là:",
+"o": [
+"Thời gian lao động tất yếu < Ngày lao động < 24 giờ",
+"0 < Ngày lao động < Thời gian lao động tất yếu",
+"Ngày lao động = Thời gian lao động tất yếu",
+"Ngày lao động không có giới hạn"
+],
+"e": "Slide: ngày LĐ phải dài hơn TGLĐTY (nếu không thì không có m) và ngắn hơn 24 giờ (giới hạn thể chất, tinh thần của người lao động). Độ dài cụ thể còn phụ thuộc trình độ LLSX, tính chất QHSX và so sánh lực lượng giữa công nhân và tư bản."
+},
+{
+"ch": 3,
+"sec": "3.1.3 – Sản xuất GTTD tương đối (Giáo trình)",
+"lv": "th",
+"q": "Muốn rút ngắn thời gian lao động tất yếu để sản xuất GTTD tương đối, cần tăng năng suất lao động ở đâu?",
+"o": [
+"Trong các ngành sản xuất tư liệu sinh hoạt và các ngành sản xuất tư liệu sản xuất để sản xuất ra tư liệu sinh hoạt",
+"Chỉ trong ngành sản xuất hàng xa xỉ",
+"Chỉ trong lĩnh vực ngân hàng, tài chính",
+"Trong một doanh nghiệp cá biệt áp dụng công nghệ mới sớm nhất"
+],
+"e": "Thời gian LĐ tất yếu giảm khi giá trị SLĐ giảm, tức giá trị tư liệu sinh hoạt giảm, nên phải tăng NSLĐ XÃ HỘI trong các ngành liên quan đến tư liệu sinh hoạt. Tăng NSLĐ ở một doanh nghiệp cá biệt chỉ tạo ra GTTD siêu ngạch."
+},
+{
+"ch": 3,
+"sec": "3.1.3 – Giá trị thặng dư siêu ngạch (Giáo trình)",
+"lv": "nb",
+"q": "Theo giáo trình, giá trị thặng dư siêu ngạch được coi là:",
+"o": [
+"Hình thức biến tướng của giá trị thặng dư tương đối",
+"Hình thức biến tướng của giá trị thặng dư tuyệt đối",
+"Một hình thức của địa tô",
+"Một bộ phận của tư bản bất biến"
+],
+"e": "Cả GTTD siêu ngạch và GTTD tương đối đều dựa trên tăng NSLĐ (cá biệt và xã hội). Khi công nghệ mới được phổ biến, GTTD siêu ngạch của từng doanh nghiệp mất đi và chuyển thành GTTD tương đối của toàn xã hội."
+},
+{
+"ch": 3,
+"sec": "3.1.3 – Giá trị thặng dư siêu ngạch",
+"lv": "vd",
+"q": "Giá trị xã hội của sản phẩm X là 10 USD. Doanh nghiệp A áp dụng công nghệ mới sớm hơn nên giá trị cá biệt chỉ còn 8 USD/sản phẩm. Nếu A sản xuất và bán 1.000 sản phẩm theo giá trị xã hội, giá trị thặng dư siêu ngạch A thu được là:",
+"o": [
+"2.000 USD",
+"8.000 USD",
+"10.000 USD",
+"18.000 USD"
+],
+"e": "GTTD siêu ngạch = (giá trị xã hội − giá trị cá biệt) × số lượng = (10 − 8) × 1.000 = 2.000 USD. Đúng định nghĩa trên slide: m thu được của DN có giá trị cá biệt thấp hơn giá trị xã hội."
+},
+{
+"ch": 3,
+"sec": "3.1.3 – So sánh GTTD tương đối và siêu ngạch",
+"lv": "th",
+"q": "Khi công nghệ mới mà doanh nghiệp A áp dụng được phổ biến ra toàn ngành và làm giá trị tư liệu sinh hoạt giảm, điều gì xảy ra?",
+"o": [
+"GTTD siêu ngạch của A mất đi, và toàn bộ giai cấp tư sản thu được GTTD tương đối",
+"A tiếp tục thu GTTD siêu ngạch vĩnh viễn",
+"GTTD tương đối chuyển thành GTTD tuyệt đối",
+"Tỷ suất GTTD của toàn xã hội giảm xuống"
+],
+"e": "Khi NSLĐ cá biệt trở thành NSLĐ xã hội thì giá trị xã hội giảm bằng giá trị cá biệt của A → mất siêu ngạch. Giá trị SLĐ giảm → TGLĐ tất yếu rút ngắn → GTTD tương đối tăng."
+},
+{
+"ch": 3,
+"sec": "3.1.1.5 – Các hình thức cơ bản của tiền công",
+"lv": "nb",
+"q": "Hình thức tiền công mà số lượng của nó phụ thuộc vào số lượng sản phẩm hay khối lượng công việc đã hoàn thành là:",
+"o": [
+"Tiền công tính theo sản phẩm",
+"Tiền công tính theo thời gian",
+"Tiền công thực tế",
+"Tiền công danh nghĩa"
+],
+"e": "Slide hình thức tiền công: theo THỜI GIAN – phụ thuộc độ dài thời gian LĐ; theo SẢN PHẨM – phụ thuộc số sản phẩm, công việc hoàn thành. Danh nghĩa/thực tế là cách phân loại khác."
+},
+{
+"ch": 3,
+"sec": "3.1.1.5 – Các nhân tố biến đổi tiền lương",
+"lv": "nb",
+"q": "Yếu tố nào KHÔNG nằm trong các nhân tố biến đổi tiền lương được nêu trên slide?",
+"o": [
+"Tỷ suất lợi tức cổ phần",
+"Trình độ chuyên môn, cường độ lao động",
+"Cung – cầu sức lao động",
+"Giá cả hàng hóa và thuế thu nhập"
+],
+"e": "Slide 'Tiền công danh nghĩa và tiền công thực tế': nhân tố thuộc giá trị SLĐ (trình độ chuyên môn, cường độ LĐ, NSLĐ – đặc biệt ngành SX tư liệu tiêu dùng) và nhân tố thị trường (cung – cầu SLĐ, giá cả hàng hóa, thuế thu nhập…)."
+},
+{
+"ch": 3,
+"sec": "3.1.1.6 – Chu chuyển tư bản",
+"lv": "nb",
+"q": "Chu chuyển tư bản là:",
+"o": [
+"Sự tuần hoàn tư bản nếu xét nó là một quá trình định kỳ đổi mới và lặp đi lặp lại không ngừng",
+"Sự chuyển tư bản từ ngành này sang ngành khác",
+"Sự hợp nhất các tư bản cá biệt thành tư bản lớn hơn",
+"Sự chuyển giá trị của máy móc vào sản phẩm"
+],
+"e": "Định nghĩa trên slide 'Chu chuyển của tư bản'. Tuần hoàn xem xét một vòng qua 3 giai đoạn, 3 hình thái; chu chuyển xem xét sự lặp lại và tốc độ vận động (số vòng/năm)."
+},
+{
+"ch": 3,
+"sec": "3.1.1.6 – Thời gian sản xuất",
+"lv": "nb",
+"q": "Thành phần nào KHÔNG thuộc thời gian sản xuất của tư bản?",
+"o": [
+"Thời gian bán hàng",
+"Thời gian lao động",
+"Thời gian gián đoạn lao động",
+"Thời gian dự trữ sản xuất"
+],
+"e": "Slide: thời gian SX = thời gian lao động + thời gian gián đoạn lao động (đối tượng LĐ không chịu tác động trực tiếp, VD lúa đang chín) + thời gian dự trữ SX. Thời gian mua và thời gian bán thuộc thời gian LƯU THÔNG."
+},
+{
+"ch": 3,
+"sec": "3.1.1.6 – Tốc độ chu chuyển tư bản",
+"lv": "th",
+"q": "Muốn tăng tốc độ chu chuyển của tư bản (tăng số vòng n trong năm), nhà tư bản cần:",
+"o": [
+"Rút ngắn thời gian sản xuất và thời gian lưu thông",
+"Kéo dài thời gian dự trữ sản xuất",
+"Tăng thời gian gián đoạn lao động",
+"Tăng tỷ trọng tư bản cố định"
+],
+"e": "n = CH/ch, với ch = TGSX + TGLT. Muốn n tăng thì phải giảm ch – tức rút ngắn thời gian SX và lưu thông. Chu chuyển nhanh thì khối lượng GTTD trong năm và tỷ suất lợi nhuận tăng."
+},
+{
+"ch": 3,
+"sec": "3.1.1.6 – Tư bản cố định",
+"lv": "nb",
+"q": "Tư bản cố định là:",
+"o": [
+"Bộ phận tư bản sản xuất mà giá trị của nó được chuyển dần vào sản phẩm mới qua nhiều chu kỳ sản xuất (nhà xưởng, máy móc, thiết bị)",
+"Bộ phận tư bản mà giá trị chuyển hết một lần vào sản phẩm",
+"Bộ phận tư bản dùng để mua sức lao động",
+"Bộ phận tư bản không bao giờ thay đổi về hình thái"
+],
+"e": "Slide: TB cố định – giá trị chuyển DẦN (máy móc, nhà xưởng); TB lưu động – giá trị chuyển MỘT LẦN (nguyên, nhiên vật liệu, sức lao động)."
+},
+{
+"ch": 3,
+"sec": "3.1.1.6 – Tư bản cố định (hao mòn)",
+"lv": "vd",
+"q": "Một máy dệt trị giá 100 triệu đồng, dự kiến sử dụng 10 năm. Sau 4 năm, trên thị trường xuất hiện máy mới năng suất cao hơn, giá rẻ hơn khiến máy cũ mất giá dù vẫn chạy tốt. Mức khấu hao hằng năm và loại hao mòn xảy ra sau 4 năm là:",
+"o": [
+"10 triệu đồng/năm; hao mòn vô hình",
+"10 triệu đồng/năm; hao mòn hữu hình",
+"25 triệu đồng/năm; hao mòn vô hình",
+"40 triệu đồng/năm; hao mòn hữu hình"
+],
+"e": "Giá trị máy chuyển dần: 100/10 = 10 triệu/năm. Máy cũ mất giá do tiến bộ kỹ thuật (máy vẫn tốt) → hao mòn VÔ HÌNH. Hao mòn hữu hình là hư hỏng về giá trị sử dụng do tự nhiên, cơ học, hóa học."
+},
+{
+"ch": 3,
+"sec": "3.2.1 – Thực chất và động cơ của tích lũy",
+"lv": "nb",
+"q": "Điều nào KHÔNG phải là động cơ của tích lũy tư bản theo bài giảng?",
+"o": [
+"Để tăng tiền công cho công nhân",
+"Thu ngày càng nhiều giá trị thặng dư",
+"Do áp lực cạnh tranh",
+"Do yêu cầu của việc ứng dụng khoa học – kỹ thuật"
+],
+"e": "Slide 'Động cơ của tích lũy': thu ngày càng nhiều m; do cạnh tranh; do yêu cầu ứng dụng KHKT. Tăng tiền công không phải mục đích của tích lũy tư bản."
+},
+{
+"ch": 3,
+"sec": "3.2.1 – Bản chất của tích lũy tư bản",
+"lv": "th",
+"q": "Phân biệt tái sản xuất giản đơn và tái sản xuất mở rộng tư bản chủ nghĩa:",
+"o": [
+"Tái SX giản đơn: toàn bộ m dùng cho tiêu dùng cá nhân của nhà TB; tái SX mở rộng: một phần m được tư bản hóa (tích lũy) để mở rộng quy mô",
+"Tái SX giản đơn: toàn bộ m được tích lũy; tái SX mở rộng: toàn bộ m được tiêu dùng",
+"Tái SX giản đơn không tạo ra GTTD",
+"Tái SX mở rộng không cần giá trị thặng dư"
+],
+"e": "Slide: tích lũy gắn với TÁI SẢN XUẤT MỞ RỘNG – nguồn gốc là m. Tái SX giản đơn vẫn có m nhưng m bị tiêu dùng hết, quy mô sản xuất giữ nguyên."
+},
+{
+"ch": 3,
+"sec": "3.2.1 – Bản chất của tích lũy tư bản",
+"lv": "vd",
+"q": "Nhà tư bản thu được m = 200 (đơn vị tiền), dùng 50% cho tiêu dùng cá nhân, 50% để tích lũy với cấu tạo c : v = 4 : 1. Tư bản bất biến phụ thêm và tư bản khả biến phụ thêm lần lượt là:",
+"o": [
+"80 và 20",
+"160 và 40",
+"100 và 100",
+"40 và 10"
+],
+"e": "Phần tích lũy = 50% × 200 = 100. Chia theo 4 : 1 → c phụ thêm = 80, v phụ thêm = 20. Bẫy: chia toàn bộ m = 200 theo 4 : 1 (ra 160 và 40) mà quên phần tiêu dùng cá nhân."
+},
+{
+"ch": 3,
+"sec": "3.2.2 – Chênh lệch giữa TB sử dụng và TB tiêu dùng",
+"lv": "th",
+"q": "Phát biểu nào đúng về 'sự chênh lệch giữa tư bản sử dụng và tư bản tiêu dùng'?",
+"o": [
+"TB sử dụng là toàn bộ giá trị máy móc tham gia sản xuất, TB tiêu dùng là phần giá trị hao mòn chuyển vào sản phẩm; chênh lệch càng lớn thì máy móc 'phục vụ không công' càng nhiều, quy mô tích lũy càng lớn",
+"TB sử dụng là tiền công, TB tiêu dùng là giá trị nguyên liệu",
+"Chênh lệch này càng lớn thì quy mô tích lũy càng nhỏ",
+"TB sử dụng luôn bằng TB tiêu dùng"
+],
+"e": "Slide nhân tố 3: chênh lệch ngày càng lớn giữa TB sử dụng và TB tiêu dùng → máy móc phục vụ không công như lực lượng tự nhiên → khối lượng m tăng → quy mô tích lũy tăng."
+},
+{
+"ch": 3,
+"sec": "3.2.2 – Nhân tố quyết định quy mô tích lũy",
+"lv": "th",
+"q": "Năng suất lao động xã hội tăng làm tăng quy mô tích lũy theo cơ chế nào?",
+"o": [
+"Giá trị tư liệu sinh hoạt giảm → giá trị sức lao động giảm → khối lượng giá trị thặng dư tăng",
+"Giá trị tư liệu sinh hoạt tăng → tiền công tăng → tích lũy tăng",
+"Năng suất tăng làm tăng giá trị mỗi đơn vị hàng hóa",
+"Năng suất tăng làm giảm số lượng hàng hóa sản xuất ra"
+],
+"e": "Đúng chuỗi trên slide nhân tố 2 'Trình độ NSLĐ xã hội'. NSLĐ tăng làm giá trị mỗi đơn vị hàng hóa GIẢM (Chương 2), nên phương án thứ ba sai."
+},
+{
+"ch": 3,
+"sec": "3.2.3 – Tích tụ và tập trung tư bản",
+"lv": "th",
+"q": "Hai ngân hàng thương mại sáp nhập thành một ngân hàng lớn hơn. Đây là ví dụ về:",
+"o": [
+"Tập trung tư bản",
+"Tích tụ tư bản",
+"Tư bản hóa giá trị thặng dư",
+"Tuần hoàn tư bản"
+],
+"e": "Tập trung tư bản là hợp nhất những tư bản cá biệt có sẵn thành tư bản lớn hơn (sáp nhập, thôn tính). Tích tụ là tăng quy mô bằng tư bản hóa GTTD của chính mình."
+},
+{
+"ch": 3,
+"sec": "3.2.3 – Vai trò của tích tụ và tập trung TB",
+"lv": "nb",
+"q": "Điều nào KHÔNG phải vai trò của tích tụ và tập trung tư bản được nêu trên slide?",
+"o": [
+"Xóa bỏ hoàn toàn mâu thuẫn kinh tế cơ bản của CNTB",
+"Thúc đẩy hình thành doanh nghiệp quy mô lớn, có khả năng ứng dụng KHKT hiện đại",
+"Thúc đẩy nền sản xuất TBCN thành nền sản xuất xã hội hóa cao",
+"Nâng cao khả năng cạnh tranh của tư bản cá biệt"
+],
+"e": "Ngược lại, slide nêu: xã hội hóa sản xuất cao làm cho mâu thuẫn kinh tế cơ bản của CNTB càng thêm SÂU SẮC, chứ không xóa bỏ nó."
+},
+{
+"ch": 3,
+"sec": "3.2.3 – Hệ quả của tích lũy tư bản",
+"lv": "th",
+"q": "Vì sao tích lũy tư bản dẫn đến thất nghiệp?",
+"o": [
+"Tích lũy làm cấu tạo hữu cơ (c/v) tăng, cầu tương đối về sức lao động giảm, tạo ra nhân khẩu thừa tương đối",
+"Tích lũy làm tư bản khả biến tăng nhanh hơn tư bản bất biến",
+"Tích lũy làm năng suất lao động giảm",
+"Tích lũy làm giá trị thặng dư giảm"
+],
+"e": "Slide hệ quả: tích lũy TB làm tăng cấu tạo hữu cơ → thất nghiệp và bất bình đẳng. Khi c tăng nhanh hơn v, nhu cầu thuê thêm lao động tăng chậm hơn quy mô tư bản."
+},
+{
+"ch": 3,
+"sec": "3.2.3 – Hệ quả của tích lũy tư bản",
+"lv": "nb",
+"q": "Theo bài giảng, quá trình tích lũy tư bản là quá trình 'tích lũy hai đầu', nghĩa là:",
+"o": [
+"Sự giàu có tích lũy về phía giai cấp tư sản, sự bần cùng tích lũy về phía giai cấp công nhân làm thuê",
+"Tích lũy cả tư bản bất biến và tư bản khả biến với tốc độ như nhau",
+"Tích lũy ở cả hai lĩnh vực sản xuất và lưu thông",
+"Tích lũy cả tiền và vàng"
+],
+"e": "Slide: tích lũy tư bản không ngừng làm tăng chênh lệch thu nhập – một đầu là sự giàu có của giai cấp tư sản, một đầu là sự bần cùng của giai cấp công nhân."
+},
+{
+"ch": 3,
+"sec": "3.3.1.1 – Chi phí sản xuất (k)",
+"lv": "nb",
+"q": "Phân biệt chi phí thực tế và chi phí sản xuất tư bản chủ nghĩa:",
+"o": [
+"Chi phí thực tế = c + v + m (hao phí lao động); chi phí SX TBCN k = c + v (hao phí tư bản)",
+"Chi phí thực tế = c + v; chi phí SX TBCN = c + v + m",
+"Cả hai đều bằng c + v",
+"Cả hai đều bằng c + v + m"
+],
+"e": "Slide 3.3.1.1: G = c + (v + m) – c là lao động quá khứ, v + m là lao động sống; k = c + v. Vì k < G nên nhà TB bán hàng thấp hơn giá trị một chút vẫn có lãi."
+},
+{
+"ch": 3,
+"sec": "3.3.1.2 – Bản chất lợi nhuận",
+"lv": "nb",
+"q": "Bản chất của lợi nhuận là:",
+"o": [
+"Hình thái chuyển hóa của giá trị thặng dư, khi được quan niệm là con đẻ của toàn bộ tư bản ứng trước",
+"Phần giá trị do máy móc tạo ra",
+"Khoản tiền nhà tư bản kiếm được nhờ mua rẻ bán đắt trong lưu thông",
+"Tiền công trả cho lao động quản lý của nhà tư bản"
+],
+"e": "Slide: G = c + v + m = k + m → G = k + p. Khi coi m là kết quả của toàn bộ tư bản ứng trước (k) thì m mang hình thái lợi nhuận p. Điều này che giấu nguồn gốc thật của m là lao động của công nhân."
+},
+{
+"ch": 3,
+"sec": "3.3.1.1 & 3.3.1.2 – Chi phí sản xuất và lợi nhuận",
+"lv": "vd",
+"q": "Một hàng hóa có giá trị 1.200 với k = c + v = 1.000. Nếu nhà tư bản bán hàng hóa với giá 1.150 thì:",
+"o": [
+"Nhà tư bản vẫn thu lợi nhuận 150 dù bán thấp hơn giá trị",
+"Nhà tư bản lỗ 50",
+"Nhà tư bản thu lợi nhuận 200",
+"Nhà tư bản hòa vốn"
+],
+"e": "Lợi nhuận = giá bán − k = 1.150 − 1.000 = 150. Vì k < G nên bán giữa k và G vẫn có lãi – đây là cơ sở cho cạnh tranh hạ giá và cho việc TB công nghiệp 'nhường' một phần m cho TB thương nghiệp."
+},
+{
+"ch": 3,
+"sec": "3.3.1.3 – Nhân tố ảnh hưởng đến tỷ suất lợi nhuận",
+"lv": "th",
+"q": "Khi tỷ suất giá trị thặng dư không đổi, cấu tạo hữu cơ của tư bản tăng lên thì tỷ suất lợi nhuận:",
+"o": [
+"Giảm",
+"Tăng",
+"Không đổi",
+"Bằng tỷ suất giá trị thặng dư"
+],
+"e": "p' = m/(c + v). Khi c/v tăng (với m' không đổi), cùng một lượng tư bản sẽ có v nhỏ hơn → m nhỏ hơn → p' giảm. Các nhân tố ảnh hưởng đến p': m', cấu tạo hữu cơ, tốc độ chu chuyển, tiết kiệm c."
+},
+{
+"ch": 3,
+"sec": "3.3.1.3 – Tiết kiệm tư bản bất biến",
+"lv": "vd",
+"q": "Ban đầu: 80c + 20v + 20m. Nhờ tiết kiệm nguyên liệu, c giảm còn 60 (v và m giữ nguyên). Tỷ suất lợi nhuận thay đổi từ:",
+"o": [
+"20% lên 25%",
+"20% lên 33%",
+"25% lên 20%",
+"100% lên 125%"
+],
+"e": "Trước: p' = 20/(80 + 20) = 20%. Sau: p' = 20/(60 + 20) = 25%. Đúng như slide: 'v không đổi, nếu m giữ nguyên, tiết kiệm c thì p' tăng'. m' vẫn = 20/20 = 100%."
+},
+{
+"ch": 3,
+"sec": "3.3.1.4 – Lợi nhuận bình quân",
+"lv": "th",
+"q": "Lợi nhuận bình quân được hình thành như thế nào?",
+"o": [
+"Do cạnh tranh giữa các ngành: tư bản tự do di chuyển từ ngành p' thấp sang ngành p' cao cho đến khi tỷ suất lợi nhuận các ngành xấp xỉ bằng nhau",
+"Do nhà nước quy định một mức lợi nhuận chung cho mọi ngành",
+"Do cạnh tranh trong nội bộ một ngành",
+"Do các nhà tư bản thỏa thuận chia đều lợi nhuận"
+],
+"e": "Slide 3.3.1.4: cạnh tranh giữa các ngành là cơ sở hình thành lợi nhuận bình quân (VD ngành A 10%, B 30%, C 3%). Tư bản dịch chuyển chỉ tạm dừng khi p' các ngành xấp xỉ bằng nhau."
+},
+{
+"ch": 3,
+"sec": "3.3.1.4 – Giá cả sản xuất",
+"lv": "nb",
+"q": "Khi lợi nhuận bình quân hình thành, giá trị hàng hóa chuyển hóa thành:",
+"o": [
+"Giá cả sản xuất = k + p̄",
+"Giá cả độc quyền",
+"Chi phí sản xuất = c + v",
+"Giá trị thị trường = c + v + m"
+],
+"e": "Slide 'Sự chuyển hóa của giá trị hàng hóa thành giá cả sản xuất': giá cả sản xuất = chi phí sản xuất + lợi nhuận bình quân. Giá cả thị trường lên xuống xoay quanh giá cả sản xuất."
+},
+{
+"ch": 3,
+"sec": "3.3.1.4 – Giá cả sản xuất",
+"lv": "th",
+"q": "Xét trên toàn xã hội, sau khi hình thành lợi nhuận bình quân, phát biểu nào đúng?",
+"o": [
+"Tổng giá cả sản xuất bằng tổng giá trị; tổng lợi nhuận bằng tổng giá trị thặng dư",
+"Tổng giá cả sản xuất luôn lớn hơn tổng giá trị",
+"Tổng lợi nhuận lớn hơn tổng giá trị thặng dư",
+"Giá cả sản xuất của mọi ngành đều bằng giá trị của ngành đó"
+],
+"e": "Bảng ví dụ trên slide: các ngành Cơ khí +10, Dệt 0, Da −10 → tổng giá trị 390 = tổng giá cả SX 390, chênh lệch bằng 0. Từng ngành có thể lệch, nhưng toàn xã hội thì cân bằng – quy luật giá trị vẫn được bảo đảm."
+},
+{
+"ch": 3,
+"sec": "3.3.1.5 – Lợi nhuận thương nghiệp",
+"lv": "nb",
+"q": "Tư bản thương nghiệp là:",
+"o": [
+"Một bộ phận của tư bản công nghiệp được tách ra, phục vụ quá trình lưu thông hàng hóa của tư bản công nghiệp",
+"Tư bản tạm thời nhàn rỗi đem cho vay để thu lợi tức",
+"Tư bản đầu tư vào ruộng đất để thu địa tô",
+"Tư bản tồn tại dưới hình thức các chứng khoán có giá"
+],
+"e": "Slide 3.3.1.5. Tư bản thương nghiệp đảm nhiệm chức năng của tư bản HÀNG HÓA (giai đoạn H' – T') trong tuần hoàn của tư bản công nghiệp."
+},
+{
+"ch": 3,
+"sec": "3.3.1.5 – Sự hình thành lợi nhuận thương nghiệp",
+"lv": "th",
+"q": "Nguồn gốc của lợi nhuận thương nghiệp là:",
+"o": [
+"Một phần giá trị thặng dư tạo ra trong sản xuất mà nhà tư bản công nghiệp nhường cho nhà tư bản thương nghiệp (bán hàng thấp hơn giá trị)",
+"Do nhà tư bản thương nghiệp bán hàng cao hơn giá trị cho người tiêu dùng",
+"Do lao động của nhân viên bán hàng tạo ra giá trị mới trong lưu thông",
+"Do lưu thông tự tạo ra giá trị thặng dư"
+],
+"e": "Ví dụ trên slide: TB công nghiệp bán cho TB thương nghiệp với giá 1.062 (thấp hơn giá trị 1.080), TB thương nghiệp bán đúng giá trị 1.080 → lãi 18. Lưu thông không tạo ra giá trị (đã chứng minh ở 3.1.1.1)."
+},
+{
+"ch": 3,
+"sec": "3.3.1.5 – Vai trò của tư bản thương nghiệp",
+"lv": "nb",
+"q": "Điều nào KHÔNG phải vai trò của tư bản thương nghiệp?",
+"o": [
+"Trực tiếp tạo ra giá trị thặng dư trong lĩnh vực lưu thông",
+"Rút ngắn thời gian lưu thông, nâng cao hiệu quả sử dụng tư bản, thúc đẩy sản xuất",
+"Làm cho lưu thông hàng hóa phát triển, thị trường được mở rộng",
+"Giúp quá trình tái sản xuất tái diễn liên tục, góp phần mở rộng quy mô tái sản xuất"
+],
+"e": "Tư bản thương nghiệp không tạo ra giá trị hay giá trị thặng dư; nó chỉ giúp thực hiện giá trị và được chia một phần m. Ba phương án còn lại là vai trò được nêu trên slide."
+},
+{
+"ch": 3,
+"sec": "3.3.2 – Tư bản cho vay",
+"lv": "nb",
+"q": "Công thức vận động của tư bản cho vay là:",
+"o": [
+"T – T' (T' = T + z)",
+"T – H – T'",
+"H – T – H",
+"T – H … SX … H' – T'"
+],
+"e": "Slide: tư bản cho vay là TB tạm thời nhàn rỗi mà chủ sở hữu cho người khác sử dụng để nhận tiền lời; đặc điểm: quyền sở hữu tách rời quyền sử dụng, là một loại hàng hóa đặc biệt, vận động theo công thức T – T'."
+},
+{
+"ch": 3,
+"sec": "3.3.2 – Phân biệt TB cho vay và TB ngân hàng",
+"lv": "th",
+"q": "Phát biểu nào đúng khi phân biệt tư bản cho vay và tư bản ngân hàng?",
+"o": [
+"TB cho vay là tư bản tiềm thế, không hoạt động, chỉ thu lợi tức; TB ngân hàng là tư bản chức năng, hoạt động, vận động theo quy luật tỷ suất lợi nhuận bình quân",
+"TB cho vay là tư bản chức năng; TB ngân hàng là tư bản tiềm thế",
+"Cả hai đều chỉ thu lợi tức và không tuân theo quy luật lợi nhuận bình quân",
+"TB ngân hàng chỉ gồm tư bản nhàn rỗi của dân cư"
+],
+"e": "Bảng phân biệt trên slide: TB cho vay – tiềm thế, không hoạt động, chỉ thu lợi tức (một phần p), chỉ gồm TB nhàn rỗi; TB ngân hàng – chức năng, hoạt động, vận động theo quy luật p̄, gồm TB nhàn rỗi, kim loại quý hiếm, chứng khoán có giá."
+},
+{
+"ch": 3,
+"sec": "3.3.2 – Ngân hàng và lợi nhuận ngân hàng",
+"lv": "vd",
+"q": "Một ngân hàng trong năm: lợi tức cho vay thu được 500, lợi tức trả cho người gửi 300, thu khác 50, chi phí hoạt động 100; tư bản tự có của ngân hàng là 1.000. Lợi nhuận ngân hàng và tỷ suất lợi nhuận ngân hàng lần lượt là:",
+"o": [
+"150 và 15%",
+"200 và 20%",
+"250 và 25%",
+"100 và 10%"
+],
+"e": "Theo slide: P ngân hàng = z cho vay − z nhận gửi + thu khác − chi phí = 500 − 300 + 50 − 100 = 150. p' ngân hàng = 150/1.000 × 100% = 15%. Bẫy: quên trừ chi phí (ra 250) hoặc quên cộng thu khác (ra 100)."
+},
+{
+"ch": 3,
+"sec": "3.3.2 – Lợi tức",
+"lv": "vd",
+"q": "Nhà tư bản công nghiệp vay 100 triệu đồng với tỷ suất lợi tức 8%/năm và dùng toàn bộ số vốn đó để kinh doanh, đạt tỷ suất lợi nhuận bình quân 15%. Lợi tức phải trả và lợi nhuận doanh nghiệp (lợi nhuận của xí nghiệp) còn lại lần lượt là:",
+"o": [
+"8 triệu và 7 triệu",
+"15 triệu và 8 triệu",
+"8 triệu và 15 triệu",
+"7 triệu và 8 triệu"
+],
+"e": "Lợi nhuận bình quân = 15% × 100 = 15 triệu, được chia thành lợi tức z = 8% × 100 = 8 triệu (trả cho nhà TB cho vay) và lợi nhuận doanh nghiệp = 15 − 8 = 7 triệu. Điều này minh họa 0 < z' < p̄'."
+},
+{
+"ch": 3,
+"sec": "3.3.2 – Đặc điểm của tư bản giả",
+"lv": "nb",
+"q": "Phát biểu nào KHÔNG đúng về tư bản giả?",
+"o": [
+"Tư bản giả có giá trị bằng đúng giá trị của tư bản thật mà nó đại diện",
+"Tư bản giả có thể mang lại thu nhập cho người sở hữu",
+"Tư bản giả có thể mua bán được, giá cả do tỷ suất lợi tức quyết định",
+"Tư bản giả có thể tăng hay giảm mà không cần đến sự thay đổi tương đương của tư bản thật"
+],
+"e": "Slide đặc điểm của tư bản giả: (1) mang lại thu nhập; (2) mua bán được, giá cả do tỷ suất lợi tức quyết định; (3) KHÔNG có giá trị, có thể tăng giảm độc lập với tư bản thật."
+},
+{
+"ch": 3,
+"sec": "3.3.2 – Công ty cổ phần",
+"lv": "nb",
+"q": "Công ty cổ phần là:",
+"o": [
+"Một xí nghiệp lớn TBCN mà vốn được hình thành từ sự đóng góp của nhiều người thông qua phát hành cổ phiếu",
+"Một doanh nghiệp do một nhà tư bản duy nhất sở hữu toàn bộ vốn",
+"Một ngân hàng chuyên cho vay cầm cố",
+"Một tổ chức của nhà nước chuyên phát hành tiền"
+],
+"e": "Định nghĩa trên slide 'Công ty cổ phần và thị trường chứng khoán'. Người mua cổ phiếu (cổ đông) nhận lợi tức cổ phần."
+},
+{
+"ch": 3,
+"sec": "3.3.2 – Thị giá cổ phiếu",
+"lv": "th",
+"q": "Khi lợi tức cổ phần không đổi, nếu tỷ suất lợi tức tiền gửi ngân hàng giảm thì thị giá cổ phiếu có xu hướng:",
+"o": [
+"Tăng",
+"Giảm",
+"Không đổi",
+"Bằng mệnh giá cổ phiếu"
+],
+"e": "Thị giá cổ phiếu = lợi tức cổ phần / tỷ suất lợi tức ngân hàng → tỷ lệ NGHỊCH với lãi suất. Lãi suất giảm thì gửi tiết kiệm kém hấp dẫn, người ta mua cổ phiếu nhiều hơn → thị giá tăng."
+},
+{
+"ch": 3,
+"sec": "3.3.3 – Địa tô chênh lệch",
+"lv": "th",
+"q": "Trong nông nghiệp, giá cả sản xuất chung của nông sản được quyết định bởi điều kiện sản xuất trên loại ruộng đất nào?",
+"o": [
+"Ruộng đất xấu nhất",
+"Ruộng đất tốt nhất",
+"Ruộng đất trung bình",
+"Ruộng đất do nhà nước quy định"
+],
+"e": "Slide địa tô chênh lệch: số chênh lệch giữa giá cả SX chung (quyết định bởi ruộng đất XẤU nhất) và giá cả SX cá biệt trên ruộng tốt, trung bình. Vì ruộng đất có hạn, nếu ruộng xấu không có lợi nhuận bình quân thì không ai canh tác."
+},
+{
+"ch": 3,
+"sec": "3.3.3 – Địa tô chênh lệch I",
+"lv": "vd",
+"q": "Hai thửa ruộng có diện tích, mức đầu tư như nhau; thửa A màu mỡ tự nhiên và gần chợ tiêu thụ nên thu lợi nhuận cao hơn mức bình quân. Phần lợi nhuận phụ thêm của thửa A hình thành:",
+"o": [
+"Địa tô chênh lệch I",
+"Địa tô chênh lệch II",
+"Địa tô tuyệt đối",
+"Lợi nhuận thương nghiệp"
+],
+"e": "Địa tô chênh lệch I gắn với độ màu mỡ tự nhiên và vị trí thuận lợi. Địa tô chênh lệch II gắn với việc thâm canh (đầu tư thêm). Ở đây mức đầu tư như nhau nên không phải chênh lệch II."
+},
+{
+"ch": 3,
+"sec": "3.3.3 – Giá cả ruộng đất",
+"lv": "vd",
+"q": "Một mảnh đất mang lại địa tô 10 triệu đồng/năm, tỷ suất lợi tức ngân hàng là 5%/năm. Giá cả mảnh đất xấp xỉ:",
+"o": [
+"200 triệu đồng",
+"50 triệu đồng",
+"105 triệu đồng",
+"500 triệu đồng"
+],
+"e": "Giá cả ruộng đất = địa tô / tỷ suất lợi tức = 10 / 5% = 200 triệu đồng (số tiền gửi ngân hàng cho lợi tức bằng địa tô). Slide: CNTB càng phát triển, tỷ suất lợi tức có xu hướng giảm → giá ruộng đất ngày càng tăng."
+},
+{
+"ch": 3,
+"sec": "3.3.3 – So sánh địa tô TBCN và địa tô phong kiến",
+"lv": "th",
+"q": "Điểm khác nhau giữa địa tô tư bản chủ nghĩa và địa tô phong kiến là:",
+"o": [
+"Địa tô TBCN phản ánh quan hệ ba giai cấp (địa chủ – nhà TB kinh doanh – công nhân nông nghiệp) và chỉ là phần m ngoài lợi nhuận bình quân; địa tô phong kiến phản ánh quan hệ hai giai cấp (địa chủ – nông dân) và gồm toàn bộ sản phẩm thặng dư",
+"Địa tô phong kiến chỉ là một phần nhỏ giá trị thặng dư; địa tô TBCN gồm toàn bộ sản phẩm thặng dư",
+"Địa tô TBCN không phải là kết quả của bóc lột",
+"Địa tô phong kiến không gắn với quyền sở hữu ruộng đất"
+],
+"e": "Bảng so sánh trên slide: GIỐNG – quyền sở hữu ruộng đất được thực hiện về mặt kinh tế, đều là kết quả bóc lột người lao động. KHÁC – về chất (2 hay 3 giai cấp; bóc lột trực tiếp hay gián tiếp) và về lượng (phần m ngoài p̄ hay toàn bộ sản phẩm thặng dư)."
+},
+{
+"ch": 3,
+"sec": "3.3 – Các hình thức biểu hiện của GTTD",
+"lv": "th",
+"q": "Lợi nhuận công nghiệp, lợi nhuận thương nghiệp, lợi tức và địa tô có điểm chung nào?",
+"o": [
+"Đều là những hình thức biểu hiện của giá trị thặng dư do lao động của công nhân làm thuê tạo ra",
+"Đều do lưu thông tạo ra",
+"Đều là tiền công của nhà tư bản",
+"Đều không liên quan đến giá trị thặng dư"
+],
+"e": "Mục 3.3 trình bày các hình thức biểu hiện của GTTD trong nền KTTT: m được phân chia giữa các nhà tư bản công nghiệp, thương nghiệp, cho vay và địa chủ dưới các hình thức lợi nhuận, lợi tức, địa tô."
+}
+];
+
+const CHAPTERS = {
+  1: "Đối tượng, phương pháp nghiên cứu và chức năng của KTCT Mác – Lênin",
+  2: "Hàng hóa, thị trường và vai trò của các chủ thể tham gia thị trường",
+  3: "Giá trị thặng dư trong nền kinh tế thị trường"
+};
+const LEVELS = { all: "Tất cả", nb: "Nhận biết", th: "Thông hiểu", vd: "Vận dụng" };
+const COUNTS = [10, 20, 30, 50, 0]; // 0 = tất cả
+const LETTERS = ["A", "B", "C", "D", "E", "F"];
+
+QUESTIONS.forEach((q, i) => { q.id = i; });
+
+/* ---------------- Trạng thái ---------------- */
+const state = {
+  chapter: "all", level: "all", count: 20,
+  round: [],          // [{q, order:[idx...], picked:null|idx}]
+  index: 0,
+  correct: 0,
+  startTime: 0, elapsed: 0, timerId: null,
+  reviewMode: false,
+  lastWrongIds: [],
+  confirmSubmit: false
+};
+
+/* ---------------- Tiện ích ---------------- */
+const $ = (id) => document.getElementById(id);
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function fmtTime(ms) {
+  const s = Math.floor(ms / 1000);
+  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+  const mm = String(m).padStart(2, "0"), ss = String(sec).padStart(2, "0");
+  return h > 0 ? `${h}:${mm}:${ss}` : `${mm}:${ss}`;
+}
+function escapeHTML(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+function fmtScore(x) {
+  const r = Math.round(x * 100) / 100;
+  return (Number.isInteger(r) ? String(r) : r.toFixed(2).replace(/0$/, "")).replace(".", ",");
+}
+function showScreen(name) {
+  ["home", "quiz", "result"].forEach(s => $(s).classList.toggle("hidden", s !== name));
+  window.scrollTo({ top: 0 });
+}
+function filtered() {
+  return QUESTIONS.filter(q =>
+    (state.chapter === "all" || q.ch === Number(state.chapter)) &&
+    (state.level === "all" || q.lv === state.level));
+}
+
+/* ---------------- Trang chủ ---------------- */
+function renderHome() {
+  const total = QUESTIONS.length;
+  $("homeSub").textContent = `Chương 1 – 3 · ${total} câu hỏi bám theo slide bài giảng`;
+
+  const list = $("chapterList");
+  list.innerHTML = "";
+  const items = [{ key: "all", num: "∑", t: "Tổng hợp tất cả các chương", n: total }]
+    .concat(Object.keys(CHAPTERS).map(k => ({
+      key: k, num: k, t: `Chương ${k}. ${CHAPTERS[k]}`, n: QUESTIONS.filter(q => q.ch === Number(k)).length
+    })));
+  items.forEach(it => {
+    const b = document.createElement("button");
+    b.className = "chap" + (state.chapter === it.key ? " active" : "");
+    b.setAttribute("aria-pressed", state.chapter === it.key);
+    b.innerHTML = `<div class="num">${it.num}</div><div><div class="t">${escapeHTML(it.t)}</div><div class="s">${it.n} câu hỏi</div></div>`;
+    b.onclick = () => { state.chapter = it.key; renderHome(); };
+    list.appendChild(b);
+  });
+
+  const lc = $("levelChips");
+  lc.innerHTML = "";
+  Object.keys(LEVELS).forEach(k => {
+    const n = QUESTIONS.filter(q => (state.chapter === "all" || q.ch === Number(state.chapter)) && (k === "all" || q.lv === k)).length;
+    const b = document.createElement("button");
+    b.className = "chip" + (state.level === k ? " active" : "");
+    b.innerHTML = `${LEVELS[k]} <small>(${n})</small>`;
+    b.onclick = () => { state.level = k; renderHome(); };
+    lc.appendChild(b);
+  });
+
+  const cc = $("countChips");
+  cc.innerHTML = "";
+  COUNTS.forEach(c => {
+    const b = document.createElement("button");
+    b.className = "chip" + (state.count === c ? " active" : "");
+    b.textContent = c === 0 ? "Tất cả" : `${c} câu`;
+    b.onclick = () => { state.count = c; renderHome(); };
+    cc.appendChild(b);
+  });
+
+  const pool = filtered().length;
+  const take = state.count === 0 ? pool : Math.min(state.count, pool);
+  $("matchInfo").innerHTML = pool
+    ? `Có <b>${pool}</b> câu phù hợp · Lượt này sẽ làm <b>${take}</b> câu.`
+    : `Không có câu nào phù hợp với bộ lọc này.`;
+  $("startBtn").disabled = pool === 0;
+}
+
+/* ---------------- Làm bài ---------------- */
+function startRound(questions, reviewMode) {
+  state.reviewMode = reviewMode;
+  state.round = shuffle(questions).map(q => ({ q, order: shuffle(q.o.map((_, i) => i)), picked: null }));
+  state.index = 0;
+  state.correct = 0;
+  state.confirmSubmit = false;
+  stopTimer();
+  state.elapsed = 0;
+  state.startTime = Date.now();
+  state.timerId = setInterval(tick, 1000);
+  tick();
+  $("reviewBanner").classList.toggle("hidden", !reviewMode);
+  showScreen("quiz");
+  renderQuestion();
+}
+function startFromHome() {
+  const pool = filtered();
+  if (!pool.length) return;
+  const take = state.count === 0 ? pool.length : Math.min(state.count, pool.length);
+  startRound(shuffle(pool).slice(0, take), false);
+}
+function tick() {
+  state.elapsed = Date.now() - state.startTime;
+  $("timer").textContent = "⏱ " + fmtTime(state.elapsed);
+}
+function stopTimer() {
+  if (state.timerId) { clearInterval(state.timerId); state.timerId = null; }
+}
+
+function renderQuestion() {
+  const total = state.round.length;
+  const item = state.round[state.index];
+  const q = item.q;
+
+  $("counter").innerHTML = `Câu ${state.index + 1}<span>/${total}</span>`;
+  $("progressBar").style.width = `${(state.index / total) * 100}%`;
+  $("liveScore").textContent = `✓ ${state.correct}`;
+
+  $("qTags").innerHTML =
+    `<span class="tag">Chương ${q.ch}</span><span class="tag lv-${q.lv}">${LEVELS[q.lv]}</span>`;
+  $("qText").textContent = q.q;
+
+  const box = $("qOptions");
+  box.innerHTML = "";
+  item.order.forEach((origIdx, pos) => {
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.dataset.orig = origIdx;
+    b.innerHTML = `<span class="k">${LETTERS[pos]}</span><span class="txt">${escapeHTML(q.o[origIdx])}</span><span class="mark"></span>`;
+    b.onclick = () => choose(origIdx);
+    box.appendChild(b);
+  });
+
+  $("explainBox").innerHTML = "";
+  const isLast = state.index === total - 1;
+  $("nextBtn").textContent = isLast ? "Xem kết quả" : "Câu tiếp theo →";
+  $("nextBtn").disabled = true;
+  resetSubmitBtn();
+  if (item.picked !== null) applyFeedback(item);
+}
+
+function choose(origIdx) {
+  const item = state.round[state.index];
+  if (item.picked !== null) return;
+  item.picked = origIdx;
+  if (origIdx === 0) state.correct++;
+  applyFeedback(item);
+}
+
+function applyFeedback(item) {
+  const q = item.q;
+  const ok = item.picked === 0;
+  document.querySelectorAll("#qOptions .opt").forEach(b => {
+    const orig = Number(b.dataset.orig);
+    b.disabled = true;
+    if (orig === 0) { b.classList.add("correct"); b.querySelector(".mark").textContent = "✓"; }
+    else if (orig === item.picked) { b.classList.add("wrong"); b.querySelector(".mark").textContent = "✗"; }
+    else b.classList.add("dim");
+  });
+  const correctLetter = LETTERS[item.order.indexOf(0)];
+  $("explainBox").innerHTML = `
+    <div class="explain ${ok ? "good" : "bad"}" role="status" aria-live="polite">
+      <div class="head">${ok ? "✓ Chính xác!" : `✗ Chưa đúng – Đáp án đúng là ${correctLetter}`}</div>
+      <div class="body">${escapeHTML(q.e)}</div>
+      <div class="src"><span>📖</span><span>Tra cứu: Chương ${q.ch} – ${escapeHTML(q.sec)}</span></div>
+    </div>`;
+  $("liveScore").textContent = `✓ ${state.correct}`;
+  $("progressBar").style.width = `${((state.index + 1) / state.round.length) * 100}%`;
+  $("nextBtn").disabled = false;
+  $("nextBtn").focus({ preventScroll: true });
+  $("explainBox").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" });
+}
+
+function next() {
+  const item = state.round[state.index];
+  if (item.picked === null) return;
+  if (state.index < state.round.length - 1) {
+    state.index++;
+    renderQuestion();
+    window.scrollTo({ top: 0 });
+  } else {
+    finish();
+  }
+}
+
+function resetSubmitBtn() {
+  state.confirmSubmit = false;
+  $("submitEarlyBtn").textContent = "Nộp bài";
+}
+function submitEarly() {
+  if (!state.confirmSubmit) {
+    state.confirmSubmit = true;
+    $("submitEarlyBtn").textContent = "Nhấn lần nữa để nộp";
+    setTimeout(() => { if (state.confirmSubmit) resetSubmitBtn(); }, 3000);
+    return;
+  }
+  finish();
+}
+
+/* ---------------- Kết quả ---------------- */
+function finish() {
+  stopTimer();
+  tick();
+  const total = state.round.length;
+  const answered = state.round.filter(r => r.picked !== null);
+  const correct = answered.filter(r => r.picked === 0).length;
+  const wrong = answered.length - correct;
+  const skipped = total - answered.length;
+  const score = total ? (correct / total) * 10 : 0;
+
+  const wrongItems = state.round.filter(r => r.picked !== null && r.picked !== 0);
+  const skippedItems = state.round.filter(r => r.picked === null);
+  state.lastWrongIds = wrongItems.concat(skippedItems).map(r => r.q.id);
+
+  $("scoreBig").textContent = fmtScore(score);
+  const ring = $("ring");
+  ring.style.setProperty("--p", (score * 10).toFixed(1));
+  ring.style.setProperty("--ring-color", score >= 8 ? "var(--ok)" : score >= 5 ? "var(--gold)" : "var(--bad)");
+  $("verdict").textContent =
+    score >= 9 ? "Xuất sắc! Bạn nắm rất chắc kiến thức." :
+    score >= 8 ? "Giỏi! Chỉ còn vài chỗ cần xem lại." :
+    score >= 6.5 ? "Khá. Hãy ôn lại các câu sai bên dưới." :
+    score >= 5 ? "Đạt. Nên đọc lại slide các mục bị sai." :
+    "Chưa đạt. Hãy ôn lại kỹ theo các mục được gợi ý.";
+  $("resultSub").textContent = (state.reviewMode ? "Lượt ôn câu sai · " : "") + `${correct}/${total} câu đúng`;
+  $("stOk").textContent = correct;
+  $("stBad").textContent = wrong;
+  $("stSkip").textContent = skipped;
+  $("stTime").textContent = fmtTime(state.elapsed);
+
+  const nReview = state.lastWrongIds.length;
+  $("reviewWrongBtn").disabled = nReview === 0;
+  $("reviewWrongBtn").className = "btn btn-primary btn-block";
+  $("reviewWrongBtn").textContent = nReview ? `Ôn lại các câu làm sai (${nReview})` : "Không có câu sai để ôn 🎉";
+
+  // Theo chương
+  const bd = $("breakdown");
+  bd.innerHTML = "";
+  Object.keys(CHAPTERS).forEach(k => {
+    const items = state.round.filter(r => r.q.ch === Number(k));
+    if (!items.length) return;
+    const c = items.filter(r => r.picked === 0).length;
+    const pct = Math.round((c / items.length) * 100);
+    const row = document.createElement("div");
+    row.className = "brow";
+    row.innerHTML = `<div class="top"><span>Chương ${k}</span><b>${c}/${items.length} · ${pct}%</b></div>
+      <div class="bar"><div style="width:${pct}%;background:${pct >= 80 ? "var(--ok)" : pct >= 50 ? "var(--gold)" : "var(--bad)"}"></div></div>`;
+    bd.appendChild(row);
+  });
+
+  // Danh sách câu sai
+  const wl = $("wrongList");
+  wl.innerHTML = "";
+  const list = wrongItems.concat(skippedItems);
+  $("wrongTitle").textContent = list.length ? `Các câu làm sai / chưa làm (${list.length})` : "Các câu làm sai";
+  if (!list.length) {
+    wl.innerHTML = `<div class="card empty">Bạn không sai câu nào. Tuyệt vời!</div>`;
+  } else {
+    list.forEach((r, i) => {
+      const d = document.createElement("details");
+      d.className = "wrong-item";
+      const yours = r.picked === null ? "Chưa trả lời" : r.q.o[r.picked];
+      d.innerHTML = `
+        <summary><span class="n">${i + 1}.</span><span>${escapeHTML(r.q.q)}</span></summary>
+        <div class="wi-body">
+          <div class="yours">✗ Bạn chọn: ${escapeHTML(yours)}</div>
+          <div class="right">✓ Đáp án đúng: ${escapeHTML(r.q.o[0])}</div>
+          <div class="why">${escapeHTML(r.q.e)}</div>
+          <div class="src">📖 Chương ${r.q.ch} – ${escapeHTML(r.q.sec)}</div>
+        </div>`;
+      wl.appendChild(d);
+    });
+  }
+  showScreen("result");
+}
+
+function reviewWrong() {
+  if (!state.lastWrongIds.length) return;
+  const qs = state.lastWrongIds.map(id => QUESTIONS[id]);
+  startRound(qs, true);
+}
+
+/* ---------------- Sự kiện ---------------- */
+$("startBtn").onclick = startFromHome;
+$("nextBtn").onclick = next;
+$("submitEarlyBtn").onclick = submitEarly;
+$("reviewWrongBtn").onclick = reviewWrong;
+$("retryBtn").onclick = startFromHome;
+$("homeBtn").onclick = () => { stopTimer(); renderHome(); showScreen("home"); };
+
+document.addEventListener("keydown", (e) => {
+  if ($("quiz").classList.contains("hidden")) return;
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const item = state.round[state.index];
+  if (!item) return;
+  const key = e.key.toUpperCase();
+  let pos = -1;
+  if (/^[1-6]$/.test(key)) pos = Number(key) - 1;
+  else if (/^[A-F]$/.test(key)) pos = LETTERS.indexOf(key);
+  if (pos >= 0 && pos < item.order.length && item.picked === null) {
+    e.preventDefault();
+    choose(item.order[pos]);
+    return;
+  }
+  if ((e.key === "Enter" || e.key === "ArrowRight") && item.picked !== null) {
+    e.preventDefault();
+    next();
+  }
+});
+
+renderHome();
+</script>
+</body>
+</html>
